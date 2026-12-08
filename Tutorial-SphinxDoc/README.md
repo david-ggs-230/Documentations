@@ -17,7 +17,7 @@ This repo contains ready-to-use examples, workflow notes, configuration snippets
 - Structure tips for engineering tutorials (Linux, Git, Web3, React, Spring Boot etc.)
 
 ## Project structure example
-
+.
 ├── source/
 │   ├── index.rst
 │   ├── git/

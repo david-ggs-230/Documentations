@@ -1,0 +1,9 @@
+目录结构
+
+your-book/
+├── conf.py
+├── index.rst
+├── _templates/
+│   └── latex.tex.jinja
+└── _static/
+    └── cover.jpg   # EPUB 封面，建议 1600×2400

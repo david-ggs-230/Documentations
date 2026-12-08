@@ -1,0 +1,748 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Git Repository Workflow Guide &mdash; Tutorial Git 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom-theme.css?v=4a4824cc" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5. Git Rebase" href="git-rebase.html" />
+    <link rel="prev" title="3. Git Branch Workflow Guide" href="git-branch.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Tutorial Git
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../01-install/git-install.html">1. <span class="sd-text-primary sd-font-weight-bold">Git</span> Installation Guide for Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01-install/configuration.html">2. Git Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git-branch.html">3. Git Branch Workflow Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. Git Repository Workflow Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisites">4.1. Prerequisites</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#environment">4.1.1. Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#basic-git-identity-config">4.1.2. Basic Git Identity Config</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#two-main-starting-modes">4.2. Two Main Starting Modes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#mode-1-start-locally-git-init-then-connect-to-gitlab-remote">4.2.1. Mode 1: Start locally (git init), then connect to GitLab remote</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-prepare-local-folder-and-initialize-repo">4.2.1.1. Step 1: Prepare local folder and initialize repo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-create-repository-on-gitlab-via-gui">4.2.1.2. Step 2: Create repository on GitLab via GUI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-add-remote-link">4.2.1.3. Step 3: Add remote link</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-first-sync-and-push-branch-based-on-remote-initialization">4.2.1.4. Step 4: First sync and push (branch based on remote initialization)</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#case-a-gitlab-remote-is-empty">4.2.1.4.1. Case A: GitLab remote is empty</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#case-b-gitlab-remote-created-with-initial-readme">4.2.1.4.2. Case B: GitLab remote created with initial README</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#mode-2-clone-existing-gitlab-remote-repository-directly">4.2.2. Mode 2: Clone existing GitLab remote repository directly</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#daily-synchronization-workflow-pull-push">4.3. Daily Synchronization Workflow (Pull / Push)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pull-latest-changes-from-remote">4.3.1. Pull latest changes from remote</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#stage-and-commit-local-changes">4.3.2. Stage and commit local changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#push-committed-changes-to-remote">4.3.3. Push committed changes to remote</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#git-push-u-set-upstream">4.3.3.1. git push -u / –set-upstream</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verify-tracking-status">4.3.3.2. Verify tracking status</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#feature-branch-development-lifecycle">4.4. Feature Branch Development Lifecycle</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#step-1-sync-main-branch">4.4.1. Step 1: Sync main branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-2-create-and-switch-to-feature-branch">4.4.2. Step 2: Create and switch to feature branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-3-develop-commit-push-feature-branch">4.4.3. Step 3: Develop, commit, push feature branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-4-create-merge-request-on-gitlab">4.4.4. Step 4: Create Merge Request on GitLab</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-5-merge-feature-branch-into-main">4.4.5. Step 5: Merge feature branch into main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-6-clean-up-after-merge">4.4.6. Step 6: Clean up after merge</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#tagging-release-version">4.5. Tagging (Release Version)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#create-lightweight-local-tag">4.5.1. Create lightweight local tag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-annotated-tag-recommended-for-release">4.5.2. Create annotated tag (recommended for release)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#list-tags">4.5.3. List tags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#push-tag-to-gitlab-remote">4.5.4. Push tag to GitLab remote</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#delete-tag">4.5.5. Delete tag</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#stash-temporary-save-uncommitted-work">4.6. Stash: Temporary Save Uncommitted Work</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#stash-current-modified-files">4.6.1. Stash current modified files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#list-stash-entries">4.6.2. List stash entries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#recover-stash-keep-stash-record">4.6.3. Recover stash (keep stash record)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#recover-and-remove-stash">4.6.4. Recover and remove stash</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#drop-a-stash">4.6.5. Drop a stash</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#view-history-and-inspect">4.7. View History and Inspect</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#view-commit-log">4.7.1. View commit log</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#view-diff">4.7.2. View diff</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#show-file-status">4.7.3. Show file status</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rollback-and-undo-operations">4.8. Rollback and Undo Operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#undo-working-directory-changes-discard-local-edit-dangerous">4.8.1. Undo working directory changes (discard local edit, dangerous)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unstage-file-keep-local-edits">4.8.2. Unstage file (keep local edits)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#soft-reset-undo-last-commit-keep-changes-staged">4.8.3. Soft reset: undo last commit, keep changes staged</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hard-reset-undo-commit-and-discard-all-local-changes-dangerous">4.8.4. Hard reset: undo commit and discard all local changes (dangerous)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#archive-repository">4.9. Archive Repository</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#common-troubleshooting">4.10. Common Troubleshooting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#fatal-refusing-to-merge-unrelated-histories">4.10.1. fatal: refusing to merge unrelated histories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rejected-non-fast-forward">4.10.2. rejected: non-fast-forward</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#remote-rejected-refusing-to-delete-the-current-branch">4.10.3. remote rejected: refusing to delete the current branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#permission-denied-publickey">4.10.4. Permission denied (publickey)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fatal-remote-origin-already-exists">4.10.5. fatal: remote origin already exists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#merge-conflict">4.10.6. Merge conflict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rebase-conflict">4.10.7. Rebase conflict</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="git-rebase.html">5. Git Rebase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git-ssh-remote.html">6. Configure Git SSH Remote Push Directory</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Tutorial Git</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4. </span>Git Repository Workflow Guide</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="title-center h1" id="git-repository-workflow-guide">
+<span id="git-repository"></span><h1><span class="section-number">4. </span>Git Repository Workflow Guide<a class="headerlink" href="#git-repository-workflow-guide" title="Link to this heading"></a></h1>
+<p>This document covers the full lifecycle of Git repositories: create local repository, create remote repository,
+link local and remote, synchronize, branch development, merge, tag, cleanup, clone, archive, and common error handling.
+Supports SSH <code class="docutils literal notranslate"><span class="pre">git&#64;...</span></code> GitLab remote, runs on Windows cmd.exe, PowerShell and Git Bash (installed / portable Git).</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#prerequisites" id="id1">Prerequisites</a></p>
+<ul>
+<li><p><a class="reference internal" href="#environment" id="id2">Environment</a></p></li>
+<li><p><a class="reference internal" href="#basic-git-identity-config" id="id3">Basic Git Identity Config</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#two-main-starting-modes" id="id4">Two Main Starting Modes</a></p>
+<ul>
+<li><p><a class="reference internal" href="#mode-1-start-locally-git-init-then-connect-to-gitlab-remote" id="id5">Mode 1: Start locally (git init), then connect to GitLab remote</a></p></li>
+<li><p><a class="reference internal" href="#mode-2-clone-existing-gitlab-remote-repository-directly" id="id6">Mode 2: Clone existing GitLab remote repository directly</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#daily-synchronization-workflow-pull-push" id="id7">Daily Synchronization Workflow (Pull / Push)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#pull-latest-changes-from-remote" id="id8">Pull latest changes from remote</a></p></li>
+<li><p><a class="reference internal" href="#stage-and-commit-local-changes" id="id9">Stage and commit local changes</a></p></li>
+<li><p><a class="reference internal" href="#push-committed-changes-to-remote" id="id10">Push committed changes to remote</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#feature-branch-development-lifecycle" id="id11">Feature Branch Development Lifecycle</a></p>
+<ul>
+<li><p><a class="reference internal" href="#step-1-sync-main-branch" id="id12">Step 1: Sync main branch</a></p></li>
+<li><p><a class="reference internal" href="#step-2-create-and-switch-to-feature-branch" id="id13">Step 2: Create and switch to feature branch</a></p></li>
+<li><p><a class="reference internal" href="#step-3-develop-commit-push-feature-branch" id="id14">Step 3: Develop, commit, push feature branch</a></p></li>
+<li><p><a class="reference internal" href="#step-4-create-merge-request-on-gitlab" id="id15">Step 4: Create Merge Request on GitLab</a></p></li>
+<li><p><a class="reference internal" href="#step-5-merge-feature-branch-into-main" id="id16">Step 5: Merge feature branch into main</a></p></li>
+<li><p><a class="reference internal" href="#step-6-clean-up-after-merge" id="id17">Step 6: Clean up after merge</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#tagging-release-version" id="id18">Tagging (Release Version)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#create-lightweight-local-tag" id="id19">Create lightweight local tag</a></p></li>
+<li><p><a class="reference internal" href="#create-annotated-tag-recommended-for-release" id="id20">Create annotated tag (recommended for release)</a></p></li>
+<li><p><a class="reference internal" href="#list-tags" id="id21">List tags</a></p></li>
+<li><p><a class="reference internal" href="#push-tag-to-gitlab-remote" id="id22">Push tag to GitLab remote</a></p></li>
+<li><p><a class="reference internal" href="#delete-tag" id="id23">Delete tag</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#stash-temporary-save-uncommitted-work" id="id24">Stash: Temporary Save Uncommitted Work</a></p>
+<ul>
+<li><p><a class="reference internal" href="#stash-current-modified-files" id="id25">Stash current modified files</a></p></li>
+<li><p><a class="reference internal" href="#list-stash-entries" id="id26">List stash entries</a></p></li>
+<li><p><a class="reference internal" href="#recover-stash-keep-stash-record" id="id27">Recover stash (keep stash record)</a></p></li>
+<li><p><a class="reference internal" href="#recover-and-remove-stash" id="id28">Recover and remove stash</a></p></li>
+<li><p><a class="reference internal" href="#drop-a-stash" id="id29">Drop a stash</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#view-history-and-inspect" id="id30">View History and Inspect</a></p>
+<ul>
+<li><p><a class="reference internal" href="#view-commit-log" id="id31">View commit log</a></p></li>
+<li><p><a class="reference internal" href="#view-diff" id="id32">View diff</a></p></li>
+<li><p><a class="reference internal" href="#show-file-status" id="id33">Show file status</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#rollback-and-undo-operations" id="id34">Rollback and Undo Operations</a></p>
+<ul>
+<li><p><a class="reference internal" href="#undo-working-directory-changes-discard-local-edit-dangerous" id="id35">Undo working directory changes (discard local edit, dangerous)</a></p></li>
+<li><p><a class="reference internal" href="#unstage-file-keep-local-edits" id="id36">Unstage file (keep local edits)</a></p></li>
+<li><p><a class="reference internal" href="#soft-reset-undo-last-commit-keep-changes-staged" id="id37">Soft reset: undo last commit, keep changes staged</a></p></li>
+<li><p><a class="reference internal" href="#hard-reset-undo-commit-and-discard-all-local-changes-dangerous" id="id38">Hard reset: undo commit and discard all local changes (dangerous)</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#archive-repository" id="id39">Archive Repository</a></p></li>
+<li><p><a class="reference internal" href="#common-troubleshooting" id="id40">Common Troubleshooting</a></p>
+<ul>
+<li><p><a class="reference internal" href="#fatal-refusing-to-merge-unrelated-histories" id="id41">fatal: refusing to merge unrelated histories</a></p></li>
+<li><p><a class="reference internal" href="#rejected-non-fast-forward" id="id42">rejected: non-fast-forward</a></p></li>
+<li><p><a class="reference internal" href="#remote-rejected-refusing-to-delete-the-current-branch" id="id43">remote rejected: refusing to delete the current branch</a></p></li>
+<li><p><a class="reference internal" href="#permission-denied-publickey" id="id44">Permission denied (publickey)</a></p></li>
+<li><p><a class="reference internal" href="#fatal-remote-origin-already-exists" id="id45">fatal: remote origin already exists</a></p></li>
+<li><p><a class="reference internal" href="#merge-conflict" id="id46">Merge conflict</a></p></li>
+<li><p><a class="reference internal" href="#rebase-conflict" id="id47">Rebase conflict</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="prerequisites">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink"><span class="section-number">4.1. </span>Prerequisites</a><a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<section id="environment">
+<h3><a class="toc-backref" href="#id2" role="doc-backlink"><span class="section-number">4.1.1. </span>Environment</a><a class="headerlink" href="#environment" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Git for Windows (installer or portable ZIP) added to system PATH</p></li>
+<li><p>SSH key configured, public key imported to GitLab user profile</p></li>
+<li><p>Verify GitLab SSH connectivity:</p></li>
+</ul>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>ssh -T git@gitlab-server
+</pre></div>
+</div>
+</section>
+<section id="basic-git-identity-config">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink"><span class="section-number">4.1.2. </span>Basic Git Identity Config</a><a class="headerlink" href="#basic-git-identity-config" title="Link to this heading"></a></h3>
+<p>If you have not set global identity:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global user.name <span class="s2">"Your Full Name"</span>
+git config --global user.email <span class="s2">"your.email@example.com"</span>
+</pre></div>
+</div>
+<p>Recommended baseline settings for Windows:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global core.autocrlf true
+git config --global init.defaultBranch main
+git config --global pull.rebase false
+</pre></div>
+</div>
+</section>
+</section>
+<section id="two-main-starting-modes">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink"><span class="section-number">4.2. </span>Two Main Starting Modes</a><a class="headerlink" href="#two-main-starting-modes" title="Link to this heading"></a></h2>
+<section id="mode-1-start-locally-git-init-then-connect-to-gitlab-remote">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink"><span class="section-number">4.2.1. </span>Mode 1: Start locally (git init), then connect to GitLab remote</a><a class="headerlink" href="#mode-1-start-locally-git-init-then-connect-to-gitlab-remote" title="Link to this heading"></a></h3>
+<p>This workflow covers: create local folder, initialize git repo, add files, commit,
+create blank project on GitLab, link remote via SSH, then push the local repo up.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Do <strong>NOT</strong> initialize the GitLab project with README, .gitignore or LICENSE when creating it.
+Leave it completely empty, otherwise you will hit <code class="docutils literal notranslate"><span class="pre">refusing</span> <span class="pre">to</span> <span class="pre">merge</span> <span class="pre">unrelated</span> <span class="pre">histories</span></code>.</p>
+</div>
+<section id="step-1-prepare-local-folder-and-initialize-repo">
+<h4><span class="section-number">4.2.1.1. </span>Step 1: Prepare local folder and initialize repo<a class="headerlink" href="#step-1-prepare-local-folder-and-initialize-repo" title="Link to this heading"></a></h4>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> /d D:\workspace\demo-project
+git init
+</pre></div>
+</div>
+<p>Check repository status:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git status
+</pre></div>
+</div>
+</section>
+<section id="step-2-create-repository-on-gitlab-via-gui">
+<h4><span class="section-number">4.2.1.2. </span>Step 2: Create repository on GitLab via GUI<a class="headerlink" href="#step-2-create-repository-on-gitlab-via-gui" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Open GitLab web page → New project.</p></li>
+<li><p>Choose project name, visibility.</p></li>
+<li><p>Two options on GitLab creation page:</p>
+<ol class="arabic simple">
+<li><p><strong>Empty repository (no README, .gitignore, license)</strong> (<strong>Uncheck</strong>: Initialize repository with a README, .gitignore, LICENSE)</p></li>
+<li><p><strong>Initialize repository with README / .gitignore / license</strong></p></li>
+</ol>
+</li>
+<li><p>Copy the SSH URL: <code class="docutils literal notranslate"><span class="pre">git&#64;gitlab-server:group/demo-project.git</span></code></p></li>
+</ol>
+</section>
+<section id="step-3-add-remote-link">
+<h4><span class="section-number">4.2.1.3. </span>Step 3: Add remote link<a class="headerlink" href="#step-3-add-remote-link" title="Link to this heading"></a></h4>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git remote add origin git@gitlab-server:group/demo-project.git
+</pre></div>
+</div>
+<p>Verify remote:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git remote -v
+</pre></div>
+</div>
+<p>If origin already exists and needs replacement:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git remote remove origin
+git remote add origin git@gitlab-server:group/demo-project.git
+</pre></div>
+</div>
+</section>
+<section id="step-4-first-sync-and-push-branch-based-on-remote-initialization">
+<h4><span class="section-number">4.2.1.4. </span>Step 4: First sync and push (branch based on remote initialization)<a class="headerlink" href="#step-4-first-sync-and-push-branch-based-on-remote-initialization" title="Link to this heading"></a></h4>
+<section id="case-a-gitlab-remote-is-empty">
+<h5><span class="section-number">4.2.1.4.1. </span>Case A: GitLab remote is empty<a class="headerlink" href="#case-a-gitlab-remote-is-empty" title="Link to this heading"></a></h5>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">echo</span> # Demo Project <span class="p">&gt;</span> README.md
+git add .
+git commit -m <span class="s2">"initial commit"</span>
+git push -u origin main
+</pre></div>
+</div>
+</section>
+<section id="case-b-gitlab-remote-created-with-initial-readme">
+<h5><span class="section-number">4.2.1.4.2. </span>Case B: GitLab remote created with initial README<a class="headerlink" href="#case-b-gitlab-remote-created-with-initial-readme" title="Link to this heading"></a></h5>
+<p>Remote already has its own root commit. Pull first with unrelated histories flag (one-time only):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git pull origin main --allow-unrelated-histories
+git push -u origin main
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="mode-2-clone-existing-gitlab-remote-repository-directly">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink"><span class="section-number">4.2.2. </span>Mode 2: Clone existing GitLab remote repository directly</a><a class="headerlink" href="#mode-2-clone-existing-gitlab-remote-repository-directly" title="Link to this heading"></a></h3>
+<p>This is the most common starting method for existing projects.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git clone git@gitlab-server:group/demo-project.git
+</pre></div>
+</div>
+<p>Clone into a custom local folder name:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git clone git@gitlab-server:group/demo-project.git my-local-folder
+</pre></div>
+</div>
+<p>After clone, enter the folder, remote <code class="docutils literal notranslate"><span class="pre">origin</span></code> and upstream branch are already configured.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> demo-project
+git status
+</pre></div>
+</div>
+</section>
+</section>
+<section id="daily-synchronization-workflow-pull-push">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink"><span class="section-number">4.3. </span>Daily Synchronization Workflow (Pull / Push)</a><a class="headerlink" href="#daily-synchronization-workflow-pull-push" title="Link to this heading"></a></h2>
+<section id="pull-latest-changes-from-remote">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink"><span class="section-number">4.3.1. </span>Pull latest changes from remote</a><a class="headerlink" href="#pull-latest-changes-from-remote" title="Link to this heading"></a></h3>
+<p>Before you start editing, always pull latest remote main:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git pull origin main
+</pre></div>
+</div>
+<p>If upstream is set, simplified:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git pull
+</pre></div>
+</div>
+</section>
+<section id="stage-and-commit-local-changes">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink"><span class="section-number">4.3.2. </span>Stage and commit local changes</a><a class="headerlink" href="#stage-and-commit-local-changes" title="Link to this heading"></a></h3>
+<p>Check modified files:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git status
+</pre></div>
+</div>
+<p>Add changed files:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span># add all tracked + new files
+git add .
+
+# add specific file only
+git add README.md
+</pre></div>
+</div>
+<p>Commit:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git commit -m <span class="s2">"feat: add new feature description"</span>
+</pre></div>
+</div>
+</section>
+<section id="push-committed-changes-to-remote">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink"><span class="section-number">4.3.3. </span>Push committed changes to remote</a><a class="headerlink" href="#push-committed-changes-to-remote" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push origin main
+</pre></div>
+</div>
+<p>Simplified (upstream set):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push
+</pre></div>
+</div>
+<section id="git-push-u-set-upstream">
+<h4><span class="section-number">4.3.3.1. </span>git push -u / –set-upstream<a class="headerlink" href="#git-push-u-set-upstream" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">-u</span></code> is shorthand for <code class="docutils literal notranslate"><span class="pre">--set-upstream</span></code>.
+It creates a persistent tracking association between your local branch and a remote upstream branch.
+After the first run, you can use bare <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code> / <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> without repeating remote &amp; branch name.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>&lt;remote&gt;<span class="w"> </span>&lt;branch&gt;
+git<span class="w"> </span>push<span class="w"> </span>--set-upstream<span class="w"> </span>&lt;remote&gt;<span class="w"> </span>&lt;branch&gt;
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># add remote once</span>
+git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>git@gitlab.example.com:group/tutorial-git.git
+<span class="c1"># first push &amp; bind upstream</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># after -u set, subsequent sync</span>
+git<span class="w"> </span>push
+git<span class="w"> </span>pull
+</pre></div>
+</div>
+</section>
+<section id="verify-tracking-status">
+<h4><span class="section-number">4.3.3.2. </span>Verify tracking status<a class="headerlink" href="#verify-tracking-status" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>branch<span class="w"> </span>-vv
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="feature-branch-development-lifecycle">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink"><span class="section-number">4.4. </span>Feature Branch Development Lifecycle</a><a class="headerlink" href="#feature-branch-development-lifecycle" title="Link to this heading"></a></h2>
+<section id="step-1-sync-main-branch">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink"><span class="section-number">4.4.1. </span>Step 1: Sync main branch</a><a class="headerlink" href="#step-1-sync-main-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch main
+git pull origin main
+</pre></div>
+</div>
+</section>
+<section id="step-2-create-and-switch-to-feature-branch">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink"><span class="section-number">4.4.2. </span>Step 2: Create and switch to feature branch</a><a class="headerlink" href="#step-2-create-and-switch-to-feature-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch -c feature/login-page
+</pre></div>
+</div>
+</section>
+<section id="step-3-develop-commit-push-feature-branch">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink"><span class="section-number">4.4.3. </span>Step 3: Develop, commit, push feature branch</a><a class="headerlink" href="#step-3-develop-commit-push-feature-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git add .
+git commit -m <span class="s2">"feat: implement login form"</span>
+git push -u origin feature/login-page
+</pre></div>
+</div>
+<p>After upstream set for feature branch:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push
+</pre></div>
+</div>
+</section>
+<section id="step-4-create-merge-request-on-gitlab">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink"><span class="section-number">4.4.4. </span>Step 4: Create Merge Request on GitLab</a><a class="headerlink" href="#step-4-create-merge-request-on-gitlab" title="Link to this heading"></a></h3>
+<p>Open GitLab web, create Merge Request from <code class="docutils literal notranslate"><span class="pre">feature/login-page</span></code> into <code class="docutils literal notranslate"><span class="pre">main</span></code>.
+Review code, check pipeline, resolve discussion comments.</p>
+</section>
+<section id="step-5-merge-feature-branch-into-main">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink"><span class="section-number">4.4.5. </span>Step 5: Merge feature branch into main</a><a class="headerlink" href="#step-5-merge-feature-branch-into-main" title="Link to this heading"></a></h3>
+<p>Option A: Merge on GitLab web UI (recommended for team project)
+Option B: Merge locally then push:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch main
+git pull origin main
+git merge --no-ff feature/login-page
+git push origin main
+</pre></div>
+</div>
+</section>
+<section id="step-6-clean-up-after-merge">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink"><span class="section-number">4.4.6. </span>Step 6: Clean up after merge</a><a class="headerlink" href="#step-6-clean-up-after-merge" title="Link to this heading"></a></h3>
+<p>Delete local feature branch (safe, only if merged):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch -d feature/login-page
+</pre></div>
+</div>
+<p>Delete remote feature branch:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push origin --delete feature/login-page
+</pre></div>
+</div>
+<p>Clean stale remote tracking references:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git fetch --prune
+</pre></div>
+</div>
+</section>
+</section>
+<section id="tagging-release-version">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink"><span class="section-number">4.5. </span>Tagging (Release Version)</a><a class="headerlink" href="#tagging-release-version" title="Link to this heading"></a></h2>
+<section id="create-lightweight-local-tag">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink"><span class="section-number">4.5.1. </span>Create lightweight local tag</a><a class="headerlink" href="#create-lightweight-local-tag" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git tag v1.0.0
+</pre></div>
+</div>
+</section>
+<section id="create-annotated-tag-recommended-for-release">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink"><span class="section-number">4.5.2. </span>Create annotated tag (recommended for release)</a><a class="headerlink" href="#create-annotated-tag-recommended-for-release" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git tag -a v1.0.0 -m <span class="s2">"release v1.0.0"</span>
+</pre></div>
+</div>
+</section>
+<section id="list-tags">
+<h3><a class="toc-backref" href="#id21" role="doc-backlink"><span class="section-number">4.5.3. </span>List tags</a><a class="headerlink" href="#list-tags" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git tag
+</pre></div>
+</div>
+</section>
+<section id="push-tag-to-gitlab-remote">
+<h3><a class="toc-backref" href="#id22" role="doc-backlink"><span class="section-number">4.5.4. </span>Push tag to GitLab remote</a><a class="headerlink" href="#push-tag-to-gitlab-remote" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push origin v1.0.0
+</pre></div>
+</div>
+<p>Push all local tags at once:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push origin --tags
+</pre></div>
+</div>
+</section>
+<section id="delete-tag">
+<h3><a class="toc-backref" href="#id23" role="doc-backlink"><span class="section-number">4.5.5. </span>Delete tag</a><a class="headerlink" href="#delete-tag" title="Link to this heading"></a></h3>
+<p>Local delete:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git tag -d v1.0.0
+</pre></div>
+</div>
+<p>Remote delete:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push origin --delete v1.0.0
+</pre></div>
+</div>
+</section>
+</section>
+<section id="stash-temporary-save-uncommitted-work">
+<h2><a class="toc-backref" href="#id24" role="doc-backlink"><span class="section-number">4.6. </span>Stash: Temporary Save Uncommitted Work</a><a class="headerlink" href="#stash-temporary-save-uncommitted-work" title="Link to this heading"></a></h2>
+<section id="stash-current-modified-files">
+<h3><a class="toc-backref" href="#id25" role="doc-backlink"><span class="section-number">4.6.1. </span>Stash current modified files</a><a class="headerlink" href="#stash-current-modified-files" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git stash save <span class="s2">"temp: unfinished login logic"</span>
+</pre></div>
+</div>
+</section>
+<section id="list-stash-entries">
+<h3><a class="toc-backref" href="#id26" role="doc-backlink"><span class="section-number">4.6.2. </span>List stash entries</a><a class="headerlink" href="#list-stash-entries" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git stash list
+</pre></div>
+</div>
+</section>
+<section id="recover-stash-keep-stash-record">
+<h3><a class="toc-backref" href="#id27" role="doc-backlink"><span class="section-number">4.6.3. </span>Recover stash (keep stash record)</a><a class="headerlink" href="#recover-stash-keep-stash-record" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git stash apply
+</pre></div>
+</div>
+</section>
+<section id="recover-and-remove-stash">
+<h3><a class="toc-backref" href="#id28" role="doc-backlink"><span class="section-number">4.6.4. </span>Recover and remove stash</a><a class="headerlink" href="#recover-and-remove-stash" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git stash pop
+</pre></div>
+</div>
+</section>
+<section id="drop-a-stash">
+<h3><a class="toc-backref" href="#id29" role="doc-backlink"><span class="section-number">4.6.5. </span>Drop a stash</a><a class="headerlink" href="#drop-a-stash" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git stash drop stash@{0}
+</pre></div>
+</div>
+</section>
+</section>
+<section id="view-history-and-inspect">
+<h2><a class="toc-backref" href="#id30" role="doc-backlink"><span class="section-number">4.7. </span>View History and Inspect</a><a class="headerlink" href="#view-history-and-inspect" title="Link to this heading"></a></h2>
+<section id="view-commit-log">
+<h3><a class="toc-backref" href="#id31" role="doc-backlink"><span class="section-number">4.7.1. </span>View commit log</a><a class="headerlink" href="#view-commit-log" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git log --oneline
+</pre></div>
+</div>
+<p>Graph view (alias recommended):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git log --oneline --graph --all
+</pre></div>
+</div>
+</section>
+<section id="view-diff">
+<h3><a class="toc-backref" href="#id32" role="doc-backlink"><span class="section-number">4.7.2. </span>View diff</a><a class="headerlink" href="#view-diff" title="Link to this heading"></a></h3>
+<p>Compare working directory vs staging:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git diff
+</pre></div>
+</div>
+<p>Compare staged vs last commit:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git diff --staged
+</pre></div>
+</div>
+</section>
+<section id="show-file-status">
+<h3><a class="toc-backref" href="#id33" role="doc-backlink"><span class="section-number">4.7.3. </span>Show file status</a><a class="headerlink" href="#show-file-status" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git status
+</pre></div>
+</div>
+</section>
+</section>
+<section id="rollback-and-undo-operations">
+<h2><a class="toc-backref" href="#id34" role="doc-backlink"><span class="section-number">4.8. </span>Rollback and Undo Operations</a><a class="headerlink" href="#rollback-and-undo-operations" title="Link to this heading"></a></h2>
+<section id="undo-working-directory-changes-discard-local-edit-dangerous">
+<h3><a class="toc-backref" href="#id35" role="doc-backlink"><span class="section-number">4.8.1. </span>Undo working directory changes (discard local edit, dangerous)</a><a class="headerlink" href="#undo-working-directory-changes-discard-local-edit-dangerous" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git checkout -- README.md
+</pre></div>
+</div>
+</section>
+<section id="unstage-file-keep-local-edits">
+<h3><a class="toc-backref" href="#id36" role="doc-backlink"><span class="section-number">4.8.2. </span>Unstage file (keep local edits)</a><a class="headerlink" href="#unstage-file-keep-local-edits" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git reset HEAD README.md
+</pre></div>
+</div>
+</section>
+<section id="soft-reset-undo-last-commit-keep-changes-staged">
+<h3><a class="toc-backref" href="#id37" role="doc-backlink"><span class="section-number">4.8.3. </span>Soft reset: undo last commit, keep changes staged</a><a class="headerlink" href="#soft-reset-undo-last-commit-keep-changes-staged" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git reset --soft HEAD~1
+</pre></div>
+</div>
+</section>
+<section id="hard-reset-undo-commit-and-discard-all-local-changes-dangerous">
+<h3><a class="toc-backref" href="#id38" role="doc-backlink"><span class="section-number">4.8.4. </span>Hard reset: undo commit and discard all local changes (dangerous)</a><a class="headerlink" href="#hard-reset-undo-commit-and-discard-all-local-changes-dangerous" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git reset --hard HEAD~1
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">--hard</span></code> will permanently delete uncommitted work. Use carefully.</p>
+</div>
+</section>
+</section>
+<section id="archive-repository">
+<h2><a class="toc-backref" href="#id39" role="doc-backlink"><span class="section-number">4.9. </span>Archive Repository</a><a class="headerlink" href="#archive-repository" title="Link to this heading"></a></h2>
+<p>Export snapshot without .git folder:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git archive --format zip --output release-v1.0.0.zip main
+</pre></div>
+</div>
+</section>
+<section id="common-troubleshooting">
+<h2><a class="toc-backref" href="#id40" role="doc-backlink"><span class="section-number">4.10. </span>Common Troubleshooting</a><a class="headerlink" href="#common-troubleshooting" title="Link to this heading"></a></h2>
+<section id="fatal-refusing-to-merge-unrelated-histories">
+<h3><a class="toc-backref" href="#id41" role="doc-backlink"><span class="section-number">4.10.1. </span>fatal: refusing to merge unrelated histories</a><a class="headerlink" href="#fatal-refusing-to-merge-unrelated-histories" title="Link to this heading"></a></h3>
+<p>Occurs when local <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> and GitLab GUI created repo both have independent root commits.
+This is only needed for the first-time pull:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git pull origin main --allow-unrelated-histories
+</pre></div>
+</div>
+</section>
+<section id="rejected-non-fast-forward">
+<h3><a class="toc-backref" href="#id42" role="doc-backlink"><span class="section-number">4.10.2. </span>rejected: non-fast-forward</a><a class="headerlink" href="#rejected-non-fast-forward" title="Link to this heading"></a></h3>
+<p>Remote has commits you do not have locally. Pull before push:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git pull origin main
+git push origin main
+</pre></div>
+</div>
+</section>
+<section id="remote-rejected-refusing-to-delete-the-current-branch">
+<h3><a class="toc-backref" href="#id43" role="doc-backlink"><span class="section-number">4.10.3. </span>remote rejected: refusing to delete the current branch</a><a class="headerlink" href="#remote-rejected-refusing-to-delete-the-current-branch" title="Link to this heading"></a></h3>
+<p>Remote bare repository HEAD points to the branch you want to delete.
+Enter the bare repository folder and switch remote HEAD first:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> /d C:\path\to\bare-repo.git
+git symbolic-ref HEAD refs/heads/main
+</pre></div>
+</div>
+<p>Then delete remote branch:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push origin --delete master
+</pre></div>
+</div>
+</section>
+<section id="permission-denied-publickey">
+<h3><a class="toc-backref" href="#id44" role="doc-backlink"><span class="section-number">4.10.4. </span>Permission denied (publickey)</a><a class="headerlink" href="#permission-denied-publickey" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>SSH public key not added to GitLab account</p></li>
+<li><p>Wrong private key path</p></li>
+<li><p>Test connection: <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">-T</span> <span class="pre">git&#64;gitlab-server</span></code></p></li>
+</ul>
+</section>
+<section id="fatal-remote-origin-already-exists">
+<h3><a class="toc-backref" href="#id45" role="doc-backlink"><span class="section-number">4.10.5. </span>fatal: remote origin already exists</a><a class="headerlink" href="#fatal-remote-origin-already-exists" title="Link to this heading"></a></h3>
+<p>Remove old remote then add new one:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git remote remove origin
+git remote add origin git@gitlab-server:group/demo-project.git
+</pre></div>
+</div>
+</section>
+<section id="merge-conflict">
+<h3><a class="toc-backref" href="#id46" role="doc-backlink"><span class="section-number">4.10.6. </span>Merge conflict</a><a class="headerlink" href="#merge-conflict" title="Link to this heading"></a></h3>
+<p>Conflict markers <code class="docutils literal notranslate"><span class="pre">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span></code> / <code class="docutils literal notranslate"><span class="pre">=======</span></code> / <code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span></code> appear in files.</p>
+<ol class="arabic simple">
+<li><p>Edit files to resolve conflict</p></li>
+<li><p>Add resolved files: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">.</span></code></p></li>
+<li><p>Complete merge commit: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code></p></li>
+<li><p>Abort merge if needed: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">merge</span> <span class="pre">--abort</span></code></p></li>
+</ol>
+</section>
+<section id="rebase-conflict">
+<h3><a class="toc-backref" href="#id47" role="doc-backlink"><span class="section-number">4.10.7. </span>Rebase conflict</a><a class="headerlink" href="#rebase-conflict" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Resolve conflict files</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">.</span></code></p></li>
+<li><p>Continue rebase: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">--continue</span></code></p></li>
+<li><p>Abort rebase: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">--abort</span></code></p></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not rebase commits that have already been pushed to shared remote branches.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../01-install/git-install.html#git-install"><span class="std std-ref">Git Installation Guide for Windows</span></a></p></li>
+<li><p><a class="reference internal" href="../01-install/configuration.html#git-configuration"><span class="std std-ref">Git Configuration Guide</span></a></p></li>
+<li><p><a class="reference internal" href="git-branch.html#git-branch"><span class="std std-ref">Git Branch Workflow Guide</span></a></p></li>
+<li><p>GitLab SSH documentation: <a class="reference external" href="https://docs.gitlab.com/ee/user/ssh.html">https://docs.gitlab.com/ee/user/ssh.html</a></p></li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="git-branch.html" class="btn btn-neutral float-left" title="3. Git Branch Workflow Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="git-rebase.html" class="btn btn-neutral float-right" title="5. Git Rebase" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, David G..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,556 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Git Installation Guide for Windows &mdash; Tutorial Git 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom-theme.css?v=4a4824cc" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2. Git Configuration Guide" href="configuration.html" />
+    <link rel="prev" title="Tutorial Git documentation" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Tutorial Git
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. <span class="sd-text-primary sd-font-weight-bold">Git</span> Installation Guide for Windows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#scope-and-motivation">1.1. Scope and Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#choose-an-installation-method">1.2. Choose an Installation Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#common-concepts-path-and-executables">1.3. Common Concepts: PATH and Executables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#method-a-official-installer">1.4. Method A: Official Installer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#download">1.4.1. Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#install-wizard-options">1.4.2. Install Wizard Options</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#method-b-portable-zip">1.5. Method B: Portable ZIP</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">1.5.1. Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extract">1.5.2. Extract</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuring-path-for-the-portable-build">1.5.3. Configuring PATH for the Portable Build</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#verify-the-installation-from-cmd-exe">1.6. Verify the Installation from cmd.exe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#first-time-user-configuration">1.7. First-Time User Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#smoke-test">1.8. Smoke Test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#using-git-bash-from-cmd-exe">1.9. Using Git Bash from cmd.exe</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#launching-an-interactive-shell">1.9.1. Launching an interactive shell</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting">1.10. Troubleshooting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#git-is-not-recognized-as-an-internal-or-external-command">1.10.1. <code class="docutils literal notranslate"><span class="pre">'git'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">recognized</span> <span class="pre">as</span> <span class="pre">an</span> <span class="pre">internal</span> <span class="pre">or</span> <span class="pre">external</span> <span class="pre">command</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#git-bash-is-not-recognized">1.10.2. <code class="docutils literal notranslate"><span class="pre">'git-bash'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">recognized</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#git-bash-opens-but-cannot-find-a-windows-drive">1.10.3. Git Bash opens but cannot find a Windows drive</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fatal-refusing-to-merge-unrelated-histories-when-pulling">1.10.4. <code class="docutils literal notranslate"><span class="pre">fatal:</span> <span class="pre">refusing</span> <span class="pre">to</span> <span class="pre">merge</span> <span class="pre">unrelated</span> <span class="pre">histories</span></code> when pulling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#uninstalling">1.11. Uninstalling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">2. Git Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02-repo/git-branch.html">3. Git Branch Workflow Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02-repo/git-repository.html">4. Git Repository Workflow Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02-repo/git-rebase.html">5. Git Rebase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02-repo/git-ssh-remote.html">6. Configure Git SSH Remote Push Directory</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Tutorial Git</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span><span class="sd-text-primary sd-font-weight-bold">Git</span> Installation Guide for Windows</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="title-center h1" id="git-installation-guide-for-windows">
+<span id="git-install"></span><h1><span class="section-number">1. </span><span class="sd-text-primary sd-font-weight-bold">Git</span> Installation Guide for Windows<a class="headerlink" href="#git-installation-guide-for-windows" title="Link to this heading"></a></h1>
+<p>This page describes how to install Git on Windows using either the <strong>official
+installer</strong> or the <strong>portable ZIP archive</strong>, and how to configure the environment
+so that both <code class="docutils literal notranslate"><span class="pre">git.exe</span></code> and <code class="docutils literal notranslate"><span class="pre">git-bash.exe</span></code> can be invoked from a standard
+Windows <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> shell.</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#scope-and-motivation" id="id3">Scope and Motivation</a></p></li>
+<li><p><a class="reference internal" href="#choose-an-installation-method" id="id4">Choose an Installation Method</a></p></li>
+<li><p><a class="reference internal" href="#common-concepts-path-and-executables" id="id5">Common Concepts: PATH and Executables</a></p></li>
+<li><p><a class="reference internal" href="#method-a-official-installer" id="id6">Method A: Official Installer</a></p>
+<ul>
+<li><p><a class="reference internal" href="#download" id="id7">Download</a></p></li>
+<li><p><a class="reference internal" href="#install-wizard-options" id="id8">Install Wizard Options</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#method-b-portable-zip" id="id9">Method B: Portable ZIP</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id1" id="id10">Download</a></p></li>
+<li><p><a class="reference internal" href="#extract" id="id11">Extract</a></p></li>
+<li><p><a class="reference internal" href="#configuring-path-for-the-portable-build" id="id12">Configuring PATH for the Portable Build</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#verify-the-installation-from-cmd-exe" id="id13">Verify the Installation from cmd.exe</a></p></li>
+<li><p><a class="reference internal" href="#first-time-user-configuration" id="id14">First-Time User Configuration</a></p></li>
+<li><p><a class="reference internal" href="#smoke-test" id="id15">Smoke Test</a></p></li>
+<li><p><a class="reference internal" href="#using-git-bash-from-cmd-exe" id="id16">Using Git Bash from cmd.exe</a></p>
+<ul>
+<li><p><a class="reference internal" href="#launching-an-interactive-shell" id="id17">Launching an interactive shell</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#troubleshooting" id="id18">Troubleshooting</a></p>
+<ul>
+<li><p><a class="reference internal" href="#git-is-not-recognized-as-an-internal-or-external-command" id="id19"><code class="docutils literal notranslate"><span class="pre">'git'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">recognized</span> <span class="pre">as</span> <span class="pre">an</span> <span class="pre">internal</span> <span class="pre">or</span> <span class="pre">external</span> <span class="pre">command</span></code></a></p></li>
+<li><p><a class="reference internal" href="#git-bash-is-not-recognized" id="id20"><code class="docutils literal notranslate"><span class="pre">'git-bash'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">recognized</span></code></a></p></li>
+<li><p><a class="reference internal" href="#git-bash-opens-but-cannot-find-a-windows-drive" id="id21">Git Bash opens but cannot find a Windows drive</a></p></li>
+<li><p><a class="reference internal" href="#fatal-refusing-to-merge-unrelated-histories-when-pulling" id="id22"><code class="docutils literal notranslate"><span class="pre">fatal:</span> <span class="pre">refusing</span> <span class="pre">to</span> <span class="pre">merge</span> <span class="pre">unrelated</span> <span class="pre">histories</span></code> when pulling</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#uninstalling" id="id23">Uninstalling</a></p></li>
+</ul>
+</nav>
+<section id="scope-and-motivation">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink"><span class="section-number">1.1. </span>Scope and Motivation</a><a class="headerlink" href="#scope-and-motivation" title="Link to this heading"></a></h2>
+<p>Two constraints drive the configuration described here:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span></code> must be available in <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> (and therefore in
+PowerShell and any third-party tool that shells out to <code class="docutils literal notranslate"><span class="pre">cmd</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git-bash</span></code> must be launchable from <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> without leaving the
+current session.</p></li>
+</ol>
+<p>Both are achieved by placing the correct Git directories on the Windows
+<code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable.</p>
+</section>
+<section id="choose-an-installation-method">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink"><span class="section-number">1.2. </span>Choose an Installation Method</a><a class="headerlink" href="#choose-an-installation-method" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 1.1 </span><span class="caption-text">Installer vs. Portable ZIP</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 39.0%" />
+<col style="width: 39.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Criterion</p></th>
+<th class="head"><p>Installer (<code class="docutils literal notranslate"><span class="pre">.exe</span></code>)</p></th>
+<th class="head"><p>Portable ZIP (<code class="docutils literal notranslate"><span class="pre">.zip</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Administrator rights</p></td>
+<td><p>Required</p></td>
+<td><p>Not required</p></td>
+</tr>
+<tr class="row-odd"><td><p>Registry / system entries</p></td>
+<td><p>Writes uninstall entry, may write system <code class="docutils literal notranslate"><span class="pre">PATH</span></code></p></td>
+<td><p>None; fully self-contained</p></td>
+</tr>
+<tr class="row-even"><td><p>PATH configuration</p></td>
+<td><p>Assisted by the wizard</p></td>
+<td><p>Manual</p></td>
+</tr>
+<tr class="row-odd"><td><p>Per-machine availability</p></td>
+<td><p>Yes (install for all users)</p></td>
+<td><p>Only for the extracted folder’s owner</p></td>
+</tr>
+<tr class="row-even"><td><p>Recommended for</p></td>
+<td><p>Personal workstations, shared build servers</p></td>
+<td><p>Locked-down machines, USB sticks, temporary or CI hosts</p></td>
+</tr>
+</tbody>
+</table>
+<p>Both methods end with the same verification steps
+(<a class="reference internal" href="#verify-installation"><span class="std std-ref">Verify the Installation from cmd.exe</span></a>) and the same first-time user configuration
+(<a class="reference internal" href="#first-time-config"><span class="std std-ref">First-Time User Configuration</span></a>).</p>
+</section>
+<section id="common-concepts-path-and-executables">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink"><span class="section-number">1.3. </span>Common Concepts: PATH and Executables</a><a class="headerlink" href="#common-concepts-path-and-executables" title="Link to this heading"></a></h2>
+<p>Git for Windows ships two relevant directories:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Directory</p></th>
+<th class="head"><p>Contents of interest</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;git-root&gt;\cmd</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git.exe</span></code> — the entry point used by <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> and third-party tools</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;git-root&gt;\bin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git-bash.exe</span></code>, <code class="docutils literal notranslate"><span class="pre">bash.exe</span></code>, and the MSYS2 core utilities</p></td>
+</tr>
+</tbody>
+</table>
+<p>For the installer, <code class="docutils literal notranslate"><span class="pre">&lt;git-root&gt;</span></code> is normally <code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files\Git</span></code>.
+For the portable archive, <code class="docutils literal notranslate"><span class="pre">&lt;git-root&gt;</span></code> is the folder you extracted.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">git.exe</span></code> also exists in <code class="docutils literal notranslate"><span class="pre">bin</span></code>, but adding <code class="docutils literal notranslate"><span class="pre">cmd</span></code> to <code class="docutils literal notranslate"><span class="pre">PATH</span></code> is
+preferred: it provides the wrapper intended for native Windows shells and
+avoids leaking the full MSYS2 environment into <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code>.</p>
+</div>
+</section>
+<section id="method-a-official-installer">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink"><span class="section-number">1.4. </span>Method A: Official Installer</a><a class="headerlink" href="#method-a-official-installer" title="Link to this heading"></a></h2>
+<section id="download">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink"><span class="section-number">1.4.1. </span>Download</a><a class="headerlink" href="#download" title="Link to this heading"></a></h3>
+<p>Download the 64-bit standalone installer from the official site:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://git-scm.com/download/win">https://git-scm.com/download/win</a></p></li>
+</ul>
+<p>The file name follows the pattern <code class="docutils literal notranslate"><span class="pre">Git-&lt;version&gt;-64-bit.exe</span></code>.</p>
+</section>
+<section id="install-wizard-options">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink"><span class="section-number">1.4.2. </span>Install Wizard Options</a><a class="headerlink" href="#install-wizard-options" title="Link to this heading"></a></h3>
+<p>The wizard is long; the following options matter for this guide.</p>
+<p><strong>1. Adjusting your PATH environment</strong> — choose
+<code class="docutils literal notranslate"><span class="pre">Git</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">command</span> <span class="pre">line</span> <span class="pre">and</span> <span class="pre">also</span> <span class="pre">from</span> <span class="pre">3rd-party</span> <span class="pre">software</span></code>.</p>
+<p>This adds <code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files\Git\cmd</span></code> to the system <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, so <code class="docutils literal notranslate"><span class="pre">git</span></code>
+works in <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> and PowerShell without shadowing Windows built-in tools
+(<code class="docutils literal notranslate"><span class="pre">find.exe</span></code>, <code class="docutils literal notranslate"><span class="pre">sort.exe</span></code>, etc.).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Selecting <code class="docutils literal notranslate"><span class="pre">Use</span> <span class="pre">Git</span> <span class="pre">from</span> <span class="pre">Git</span> <span class="pre">Bash</span> <span class="pre">only</span></code> leaves <code class="docutils literal notranslate"><span class="pre">git</span></code> unavailable in
+<code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code>. This is the most common cause of the
+<code class="docutils literal notranslate"><span class="pre">'git'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">recognized</span></code> error after installation.</p>
+</div>
+<p><strong>2. Default editor</strong> — pick whichever editor you actually use
+(Notepad++, VS Code with <code class="docutils literal notranslate"><span class="pre">--wait</span></code>, Vim, Nano).</p>
+<p><strong>3. Initial branch name</strong> — <code class="docutils literal notranslate"><span class="pre">Let</span> <span class="pre">Git</span> <span class="pre">decide</span></code> (currently <code class="docutils literal notranslate"><span class="pre">master</span></code>) or
+override to <code class="docutils literal notranslate"><span class="pre">main</span></code> for consistency with modern hosting platforms.</p>
+<p><strong>4. HTTPS transport backend</strong> — <code class="docutils literal notranslate"><span class="pre">OpenSSL</span></code> for typical corporate
+environments; <code class="docutils literal notranslate"><span class="pre">Schannel</span></code> only when you must rely on the Windows certificate
+store.</p>
+<p><strong>5. Line ending conversions</strong> — <code class="docutils literal notranslate"><span class="pre">Checkout</span> <span class="pre">Windows-style,</span> <span class="pre">commit</span> <span class="pre">Unix-style</span></code>
+(<code class="docutils literal notranslate"><span class="pre">core.autocrlf=true</span></code>) for mixed Windows/Linux teams; <code class="docutils literal notranslate"><span class="pre">Checkout</span> <span class="pre">as-is</span></code>
+(<code class="docutils literal notranslate"><span class="pre">core.autocrlf=false</span></code>) if the repository enforces LF via
+<code class="docutils literal notranslate"><span class="pre">.gitattributes</span></code>.</p>
+<p><strong>6. Terminal emulator for Git Bash</strong> — <code class="docutils literal notranslate"><span class="pre">MinTTY</span></code> (default). Keep the
+<code class="docutils literal notranslate"><span class="pre">Enable</span> <span class="pre">experimental</span> <span class="pre">support</span> <span class="pre">for</span> <span class="pre">pseudo</span> <span class="pre">consoles</span></code> option <strong>unchecked</strong> if
+you run interactive Python or Node REPLs inside Git Bash.</p>
+<p><strong>7. Credential helper</strong> — <code class="docutils literal notranslate"><span class="pre">Git</span> <span class="pre">Credential</span> <span class="pre">Manager</span></code> is the default and
+recommended choice for HTTPS remotes.</p>
+<p><strong>8. Extra options</strong> — keep file system caching enabled; enable symbolic
+links only if you need them (requires Developer Mode or elevation).</p>
+</section>
+</section>
+<section id="method-b-portable-zip">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink"><span class="section-number">1.5. </span>Method B: Portable ZIP</a><a class="headerlink" href="#method-b-portable-zip" title="Link to this heading"></a></h2>
+<section id="id1">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink"><span class="section-number">1.5.1. </span>Download</a><a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>From the same download page, select the <strong>Portable</strong> variant, e.g.
+<code class="docutils literal notranslate"><span class="pre">Git-&lt;version&gt;-64-bit.zip</span></code>.</p>
+</section>
+<section id="extract">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink"><span class="section-number">1.5.2. </span>Extract</a><a class="headerlink" href="#extract" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Extract the archive to a stable, space-free path, for example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>D:\tools\PortableGit
+</pre></div>
+</div>
+<p>Avoid <code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files</span></code> if you lack administrator rights.</p>
+</li>
+<li><p>Do not move or rename the folder after configuring <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. Relocating it
+later silently breaks both <code class="docutils literal notranslate"><span class="pre">git</span></code> and <code class="docutils literal notranslate"><span class="pre">git-bash</span></code>.</p></li>
+</ol>
+<p>The archive extracts with <code class="docutils literal notranslate"><span class="pre">cmd</span></code>, <code class="docutils literal notranslate"><span class="pre">bin</span></code>, <code class="docutils literal notranslate"><span class="pre">mingw64</span></code>, <code class="docutils literal notranslate"><span class="pre">usr</span></code> and other
+subdirectories intact; no installer step is required.</p>
+</section>
+<section id="configuring-path-for-the-portable-build">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink"><span class="section-number">1.5.3. </span>Configuring PATH for the Portable Build</a><a class="headerlink" href="#configuring-path-for-the-portable-build" title="Link to this heading"></a></h3>
+<p>Add these two directories to <code class="docutils literal notranslate"><span class="pre">PATH</span></code> (user scope is sufficient):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>D:\tools\PortableGit\cmd
+D:\tools\PortableGit\bin
+</pre></div>
+</div>
+<p>GUI procedure:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Win</span> <span class="pre">+</span> <span class="pre">R</span></code> → <code class="docutils literal notranslate"><span class="pre">sysdm.cpl</span></code> → <em>Advanced</em> → <em>Environment Variables</em>.</p></li>
+<li><p>Edit <code class="docutils literal notranslate"><span class="pre">Path</span></code> under <strong>User variables</strong> (no elevation) or
+<strong>System variables</strong> (requires elevation, applies to all users).</p></li>
+<li><p>Add both entries, confirm each dialog.</p></li>
+<li><p>Close <strong>all</strong> existing <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> windows and open a new one.</p></li>
+</ol>
+<p>Temporary PATH, for a single <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> session only:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">set</span> <span class="nv">PATH</span><span class="p">=</span>D:\tools\PortableGit\cmd;D:\tools\PortableGit\bin;<span class="nv">%PATH%</span>
+</pre></div>
+</div>
+<p>This is the right approach for a USB-stick install or a one-off test; the
+change disappears when the window closes.</p>
+</section>
+</section>
+<section id="verify-the-installation-from-cmd-exe">
+<span id="verify-installation"></span><h2><a class="toc-backref" href="#id13" role="doc-backlink"><span class="section-number">1.6. </span>Verify the Installation from cmd.exe</a><a class="headerlink" href="#verify-the-installation-from-cmd-exe" title="Link to this heading"></a></h2>
+<p>Open a <strong>new</strong> <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> window and run:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git --version
+</pre></div>
+</div>
+<p>Expected output (version numbers will differ):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>git version 2.xx.x.windows.1
+</pre></div>
+</div>
+<p>Confirm the executable being resolved, which distinguishes an installer
+build from a portable build:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>where git
+</pre></div>
+</div>
+<p>Confirm Git Bash is reachable:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git-bash --version
+</pre></div>
+</div>
+<p>Then launch it inside the current session:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git-bash
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">git-bash</span></code> is not on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, invoke it by absolute path — this always
+works for both methods:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="s2">"C:\Program Files\Git\git-bash.exe"</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">git-bash.exe</span></code> lives in the root of <code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files\Git</span></code> and its
+launcher copy in <code class="docutils literal notranslate"><span class="pre">bin</span></code>; the installer’s <code class="docutils literal notranslate"><span class="pre">PATH</span></code> entry points at <code class="docutils literal notranslate"><span class="pre">cmd</span></code>,
+so <code class="docutils literal notranslate"><span class="pre">git-bash</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> is only guaranteed when <code class="docutils literal notranslate"><span class="pre">bin</span></code> is also added.
+For the portable build both directories are added explicitly, which is why
+the sequence above already covers it.</p>
+</div>
+</section>
+<section id="first-time-user-configuration">
+<span id="first-time-config"></span><h2><a class="toc-backref" href="#id14" role="doc-backlink"><span class="section-number">1.7. </span>First-Time User Configuration</a><a class="headerlink" href="#first-time-user-configuration" title="Link to this heading"></a></h2>
+<p>Both installation methods read the same global configuration file,
+<code class="docutils literal notranslate"><span class="pre">%USERPROFILE%\.gitconfig</span></code>. Run these commands once in <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> or in
+Git Bash:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global user.name <span class="s2">"Your Full Name"</span>
+git config --global user.email <span class="s2">"your.email@example.com"</span>
+git config --global core.autocrlf true
+git config --global init.defaultBranch main
+git config --global core.editor <span class="s2">"notepad++"</span>
+</pre></div>
+</div>
+<p>Verify:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global --list --show-origin
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--show-origin</span></code> prints the file each setting came from, which is useful when
+a portable install and a machine-wide install coexist.</p>
+</section>
+<section id="smoke-test">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink"><span class="section-number">1.8. </span>Smoke Test</a><a class="headerlink" href="#smoke-test" title="Link to this heading"></a></h2>
+<p>Run in <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code>:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">mkdir</span> test-git
+<span class="k">cd</span> test-git
+git init
+<span class="k">echo</span> # Test <span class="p">&gt;</span> README.md
+git add README.md
+git commit -m <span class="s2">"initial commit"</span>
+git log --oneline
+</pre></div>
+</div>
+<p>If the commit succeeds, user identity and the core plumbing are configured
+correctly.</p>
+</section>
+<section id="using-git-bash-from-cmd-exe">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink"><span class="section-number">1.9. </span>Using Git Bash from cmd.exe</a><a class="headerlink" href="#using-git-bash-from-cmd-exe" title="Link to this heading"></a></h2>
+<section id="launching-an-interactive-shell">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink"><span class="section-number">1.9.1. </span>Launching an interactive shell</a><a class="headerlink" href="#launching-an-interactive-shell" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git-bash
+</pre></div>
+</div>
+<p>Running a single Bash command and returning to <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code>:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="s2">"C:\Program Files\Git\bin\bash.exe"</span> -lc <span class="s2">"git status"</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">-l</span></code> flag starts a login shell so that <code class="docutils literal notranslate"><span class="pre">/etc/profile</span></code> and
+<code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> are sourced; <code class="docutils literal notranslate"><span class="pre">-c</span></code> passes the command. This is the pattern to
+use in <code class="docutils literal notranslate"><span class="pre">.bat</span></code> scripts, task schedulers, and CI steps that must reuse the
+Git Bash environment while staying inside <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code>.</p>
+<p>Path translation between the two shells:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> path</p></th>
+<th class="head"><p>Path inside Git Bash</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C:\Users\YourName</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/c/Users/YourName</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">D:\tools\PortableGit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/d/tools/PortableGit</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%USERPROFILE%\.gitconfig</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">~/.gitconfig</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not mix separators. In <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> use <code class="docutils literal notranslate"><span class="pre">\</span></code> and <code class="docutils literal notranslate"><span class="pre">%VAR%</span></code>; inside Git
+Bash use <code class="docutils literal notranslate"><span class="pre">/</span></code> and <code class="docutils literal notranslate"><span class="pre">$VAR</span></code>. Passing a <code class="docutils literal notranslate"><span class="pre">cmd</span></code>-style path to a Bash
+command usually fails because backslashes are treated as escape characters.</p>
+</div>
+</section>
+</section>
+<section id="troubleshooting">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink"><span class="section-number">1.10. </span>Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<section id="git-is-not-recognized-as-an-internal-or-external-command">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink"><span class="section-number">1.10.1. </span><code class="docutils literal notranslate"><span class="pre">'git'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">recognized</span> <span class="pre">as</span> <span class="pre">an</span> <span class="pre">internal</span> <span class="pre">or</span> <span class="pre">external</span> <span class="pre">command</span></code></a><a class="headerlink" href="#git-is-not-recognized-as-an-internal-or-external-command" title="Link to this heading"></a></h3>
+<ul>
+<li><p>The installer was run with <code class="docutils literal notranslate"><span class="pre">Use</span> <span class="pre">Git</span> <span class="pre">from</span> <span class="pre">Git</span> <span class="pre">Bash</span> <span class="pre">only</span></code>; re-run it and
+select the command-line option, or add <code class="docutils literal notranslate"><span class="pre">&lt;git-root&gt;\cmd</span></code> manually.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PATH</span></code> was not refreshed — open a new <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code>.</p></li>
+<li><p>For the portable build, the folder was moved after <code class="docutils literal notranslate"><span class="pre">PATH</span></code> was set.</p></li>
+<li><p>Diagnose with:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">echo</span> <span class="nv">%PATH%</span>
+where git
+<span class="k">dir</span> D:\tools\PortableGit\cmd\git.exe
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="git-bash-is-not-recognized">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink"><span class="section-number">1.10.2. </span><code class="docutils literal notranslate"><span class="pre">'git-bash'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">recognized</span></code></a><a class="headerlink" href="#git-bash-is-not-recognized" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;git-root&gt;\bin</span></code> is missing from <code class="docutils literal notranslate"><span class="pre">PATH</span></code>; add it.</p></li>
+<li><p>Older distributions do not expose <code class="docutils literal notranslate"><span class="pre">git-bash</span></code> as a command; use the
+absolute path <code class="docutils literal notranslate"><span class="pre">&quot;&lt;git-root&gt;\git-bash.exe&quot;</span></code> instead.</p></li>
+</ul>
+</section>
+<section id="git-bash-opens-but-cannot-find-a-windows-drive">
+<h3><a class="toc-backref" href="#id21" role="doc-backlink"><span class="section-number">1.10.3. </span>Git Bash opens but cannot find a Windows drive</a><a class="headerlink" href="#git-bash-opens-but-cannot-find-a-windows-drive" title="Link to this heading"></a></h3>
+<p>Drives are mounted under <code class="docutils literal notranslate"><span class="pre">/c</span></code>, <code class="docutils literal notranslate"><span class="pre">/d</span></code> etc. A drive that was mapped after
+Git Bash started is not visible until restart:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/d/tools/PortableGit
+mount<span class="w">   </span><span class="c1"># list current mounts</span>
+</pre></div>
+</div>
+</section>
+<section id="fatal-refusing-to-merge-unrelated-histories-when-pulling">
+<h3><a class="toc-backref" href="#id22" role="doc-backlink"><span class="section-number">1.10.4. </span><code class="docutils literal notranslate"><span class="pre">fatal:</span> <span class="pre">refusing</span> <span class="pre">to</span> <span class="pre">merge</span> <span class="pre">unrelated</span> <span class="pre">histories</span></code> when pulling</a><a class="headerlink" href="#fatal-refusing-to-merge-unrelated-histories-when-pulling" title="Link to this heading"></a></h3>
+<p>Unrelated to installation, but common right after a first push to a
+newly created remote. The local and remote histories share no ancestor.
+For a first-time connection where both sides must be preserved:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>pull<span class="w"> </span>origin-remote<span class="w"> </span>main<span class="w"> </span>--allow-unrelated-histories
+</pre></div>
+</div>
+<p>If the local repository is new and its commits are disposable, resetting onto
+the remote is cleaner:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>fetch<span class="w"> </span>origin-remote<span class="w"> </span>main
+git<span class="w"> </span>reset<span class="w"> </span>--hard<span class="w"> </span>origin-remote/main
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">--force</span></code> overwrites remote history and discards other people’s
+commits. Never use it on a shared branch; prefer
+<code class="docutils literal notranslate"><span class="pre">--force-with-lease</span></code> if a rewrite is genuinely required.</p>
+</div>
+</section>
+</section>
+<section id="uninstalling">
+<h2><a class="toc-backref" href="#id23" role="doc-backlink"><span class="section-number">1.11. </span>Uninstalling</a><a class="headerlink" href="#uninstalling" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Installer</strong>: <em>Settings</em> → <em>Apps</em> → <em>Git</em> → <em>Uninstall</em>. Check whether a
+<code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files\Git</span></code> entry remains in <code class="docutils literal notranslate"><span class="pre">PATH</span></code> and remove it manually.</p></li>
+<li><p><strong>Portable ZIP</strong>: delete the extracted folder, then remove its two entries
+from <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. <code class="docutils literal notranslate"><span class="pre">%USERPROFILE%\.gitconfig</span></code> is untouched and shared with any
+other Git installation on the machine.</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p>Official downloads: <a class="reference external" href="https://git-scm.com/download/win">https://git-scm.com/download/win</a></p></li>
+<li><p>Git for Windows project: <a class="reference external" href="https://git-for-windows.github.io/">https://git-for-windows.github.io/</a></p></li>
+<li><p>Pro Git book: <a class="reference external" href="https://git-scm.com/book/en/v2">https://git-scm.com/book/en/v2</a></p></li>
+<li><p>Portable Git release notes: <a class="reference external" href="https://github.com/git-for-windows/git/releases">https://github.com/git-for-windows/git/releases</a></p></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Tutorial Git documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="configuration.html" class="btn btn-neutral float-right" title="2. Git Configuration Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, David G..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

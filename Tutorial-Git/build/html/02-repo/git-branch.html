@@ -1,0 +1,639 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Git Branch Workflow Guide &mdash; Tutorial Git 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom-theme.css?v=4a4824cc" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4. Git Repository Workflow Guide" href="git-repository.html" />
+    <link rel="prev" title="2. Git Configuration Guide" href="../01-install/configuration.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Tutorial Git
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../01-install/git-install.html">1. <span class="sd-text-primary sd-font-weight-bold">Git</span> Installation Guide for Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01-install/configuration.html">2. Git Configuration Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. Git Branch Workflow Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#list-branches">3.1. List Branches</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#show-local-branches">3.1.1. Show local branches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#show-local-remote-branches">3.1.2. Show local + remote branches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#show-only-remote-branches">3.1.3. Show only remote branches</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#show-branches-with-last-commit">3.1.4. Show branches with last commit</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#create-new-branch">3.2. Create New Branch</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#create-branch-stay-on-current-branch">3.2.1. Create branch (stay on current branch)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-and-switch-to-new-branch-recommended">3.2.2. Create and switch to new branch (recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-branch-from-a-specific-commit-tag-other-branch">3.2.3. Create branch from a specific commit / tag / other branch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#switch-between-branches">3.3. Switch Between Branches</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#switch-to-an-existing-branch">3.3.1. Switch to an existing branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#quick-switch-back-to-previous-branch">3.3.2. Quick switch back to previous branch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rename-branch">3.4. Rename Branch</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rename-current-local-branch">3.4.1. Rename current local branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rename-a-different-local-branch">3.4.2. Rename a different local branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#push-renamed-branch-and-clean-old-remote-name">3.4.3. Push renamed branch and clean old remote name</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#merge-branches">3.5. Merge Branches</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#basic-merge-workflow">3.5.1. Basic merge workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#merge-with-no-ff-force-merge-commit-preserve-branch-history">3.5.2. Merge with –no-ff (force merge commit, preserve branch history)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resolve-merge-conflicts">3.5.3. Resolve merge conflicts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#abort-merge-cancel-merge-operation">3.5.4. Abort merge (cancel merge operation)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#delete-branches">3.6. Delete Branches</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#delete-local-branch-safe-only-if-merged">3.6.1. Delete local branch (safe, only if merged)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#force-delete-local-branch-unmerged-changes-will-be-lost">3.6.2. Force delete local branch (unmerged changes will be lost)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#delete-remote-branch">3.6.3. Delete remote branch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#track-remote-branches">3.7. Track Remote Branches</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#set-upstream-when-pushing-new-branch">3.7.1. Set upstream when pushing new branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#change-upstream-tracking-branch">3.7.2. Change upstream tracking branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#remove-stale-remote-tracking-references">3.7.3. Remove stale remote tracking references</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rebase-alternative-to-merge">3.8. Rebase (alternative to merge)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rebase-feature-branch-onto-main">3.8.1. Rebase feature branch onto main</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#typical-feature-branch-workflow">3.9. Typical Feature Branch Workflow</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#step-1-sync-main">3.9.1. Step 1: Sync main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-2-create-feature-branch">3.9.2. Step 2: Create feature branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-3-commit-changes">3.9.3. Step 3: Commit changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-4-push-and-set-upstream">3.9.4. Step 4: Push and set upstream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-5-after-review-merge-into-main">3.9.5. Step 5: After review, merge into main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-6-clean-up">3.9.6. Step 6: Clean up</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting">3.10. Troubleshooting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#error-cannot-switch-branch-you-have-uncommitted-changes">3.10.1. error: cannot switch branch: you have uncommitted changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#non-fast-forward-when-pushing-branch">3.10.2. non-fast-forward when pushing branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#refusing-to-merge-unrelated-histories">3.10.3. refusing to merge unrelated histories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#branch-not-shown-after-remote-delete">3.10.4. Branch not shown after remote delete</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#remote-rejected-refusing-to-delete-the-current-branch-local-bare-repository">3.10.5. remote rejected: refusing to delete the current branch (local bare repository)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reason">3.10.5.1. Reason</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#solution-for-local-disk-bare-repo">3.10.5.2. Solution for local disk bare repo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#warning">3.10.5.3. Warning</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="git-repository.html">4. Git Repository Workflow Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git-rebase.html">5. Git Rebase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git-ssh-remote.html">6. Configure Git SSH Remote Push Directory</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Tutorial Git</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3. </span>Git Branch Workflow Guide</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="title-center h1" id="git-branch-workflow-guide">
+<span id="git-branch"></span><h1><span class="section-number">3. </span>Git Branch Workflow Guide<a class="headerlink" href="#git-branch-workflow-guide" title="Link to this heading"></a></h1>
+<p>This document covers common Git branch operations: create, list, switch, rename, merge, delete,
+and troubleshooting. Commands are compatible with Windows (installed / portable Git),
+runnable in cmd.exe, PowerShell and Git Bash.</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#list-branches" id="id1">List Branches</a></p>
+<ul>
+<li><p><a class="reference internal" href="#show-local-branches" id="id2">Show local branches</a></p></li>
+<li><p><a class="reference internal" href="#show-local-remote-branches" id="id3">Show local + remote branches</a></p></li>
+<li><p><a class="reference internal" href="#show-only-remote-branches" id="id4">Show only remote branches</a></p></li>
+<li><p><a class="reference internal" href="#show-branches-with-last-commit" id="id5">Show branches with last commit</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#create-new-branch" id="id6">Create New Branch</a></p>
+<ul>
+<li><p><a class="reference internal" href="#create-branch-stay-on-current-branch" id="id7">Create branch (stay on current branch)</a></p></li>
+<li><p><a class="reference internal" href="#create-and-switch-to-new-branch-recommended" id="id8">Create and switch to new branch (recommended)</a></p></li>
+<li><p><a class="reference internal" href="#create-branch-from-a-specific-commit-tag-other-branch" id="id9">Create branch from a specific commit / tag / other branch</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#switch-between-branches" id="id10">Switch Between Branches</a></p>
+<ul>
+<li><p><a class="reference internal" href="#switch-to-an-existing-branch" id="id11">Switch to an existing branch</a></p></li>
+<li><p><a class="reference internal" href="#quick-switch-back-to-previous-branch" id="id12">Quick switch back to previous branch</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#rename-branch" id="id13">Rename Branch</a></p>
+<ul>
+<li><p><a class="reference internal" href="#rename-current-local-branch" id="id14">Rename current local branch</a></p></li>
+<li><p><a class="reference internal" href="#rename-a-different-local-branch" id="id15">Rename a different local branch</a></p></li>
+<li><p><a class="reference internal" href="#push-renamed-branch-and-clean-old-remote-name" id="id16">Push renamed branch and clean old remote name</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#merge-branches" id="id17">Merge Branches</a></p>
+<ul>
+<li><p><a class="reference internal" href="#basic-merge-workflow" id="id18">Basic merge workflow</a></p></li>
+<li><p><a class="reference internal" href="#merge-with-no-ff-force-merge-commit-preserve-branch-history" id="id19">Merge with –no-ff (force merge commit, preserve branch history)</a></p></li>
+<li><p><a class="reference internal" href="#resolve-merge-conflicts" id="id20">Resolve merge conflicts</a></p></li>
+<li><p><a class="reference internal" href="#abort-merge-cancel-merge-operation" id="id21">Abort merge (cancel merge operation)</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#delete-branches" id="id22">Delete Branches</a></p>
+<ul>
+<li><p><a class="reference internal" href="#delete-local-branch-safe-only-if-merged" id="id23">Delete local branch (safe, only if merged)</a></p></li>
+<li><p><a class="reference internal" href="#force-delete-local-branch-unmerged-changes-will-be-lost" id="id24">Force delete local branch (unmerged changes will be lost)</a></p></li>
+<li><p><a class="reference internal" href="#delete-remote-branch" id="id25">Delete remote branch</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#track-remote-branches" id="id26">Track Remote Branches</a></p>
+<ul>
+<li><p><a class="reference internal" href="#set-upstream-when-pushing-new-branch" id="id27">Set upstream when pushing new branch</a></p></li>
+<li><p><a class="reference internal" href="#change-upstream-tracking-branch" id="id28">Change upstream tracking branch</a></p></li>
+<li><p><a class="reference internal" href="#remove-stale-remote-tracking-references" id="id29">Remove stale remote tracking references</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#rebase-alternative-to-merge" id="id30">Rebase (alternative to merge)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#rebase-feature-branch-onto-main" id="id31">Rebase feature branch onto main</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#typical-feature-branch-workflow" id="id32">Typical Feature Branch Workflow</a></p>
+<ul>
+<li><p><a class="reference internal" href="#step-1-sync-main" id="id33">Step 1: Sync main</a></p></li>
+<li><p><a class="reference internal" href="#step-2-create-feature-branch" id="id34">Step 2: Create feature branch</a></p></li>
+<li><p><a class="reference internal" href="#step-3-commit-changes" id="id35">Step 3: Commit changes</a></p></li>
+<li><p><a class="reference internal" href="#step-4-push-and-set-upstream" id="id36">Step 4: Push and set upstream</a></p></li>
+<li><p><a class="reference internal" href="#step-5-after-review-merge-into-main" id="id37">Step 5: After review, merge into main</a></p></li>
+<li><p><a class="reference internal" href="#step-6-clean-up" id="id38">Step 6: Clean up</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#troubleshooting" id="id39">Troubleshooting</a></p>
+<ul>
+<li><p><a class="reference internal" href="#error-cannot-switch-branch-you-have-uncommitted-changes" id="id40">error: cannot switch branch: you have uncommitted changes</a></p></li>
+<li><p><a class="reference internal" href="#non-fast-forward-when-pushing-branch" id="id41">non-fast-forward when pushing branch</a></p></li>
+<li><p><a class="reference internal" href="#refusing-to-merge-unrelated-histories" id="id42">refusing to merge unrelated histories</a></p></li>
+<li><p><a class="reference internal" href="#branch-not-shown-after-remote-delete" id="id43">Branch not shown after remote delete</a></p></li>
+<li><p><a class="reference internal" href="#remote-rejected-refusing-to-delete-the-current-branch-local-bare-repository" id="id44">remote rejected: refusing to delete the current branch (local bare repository)</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="list-branches">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink"><span class="section-number">3.1. </span>List Branches</a><a class="headerlink" href="#list-branches" title="Link to this heading"></a></h2>
+<section id="show-local-branches">
+<h3><a class="toc-backref" href="#id2" role="doc-backlink"><span class="section-number">3.1.1. </span>Show local branches</a><a class="headerlink" href="#show-local-branches" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch
+</pre></div>
+</div>
+<p>The current active branch will be marked with <code class="docutils literal notranslate"><span class="pre">*</span></code>.</p>
+</section>
+<section id="show-local-remote-branches">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink"><span class="section-number">3.1.2. </span>Show local + remote branches</a><a class="headerlink" href="#show-local-remote-branches" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch -a
+</pre></div>
+</div>
+</section>
+<section id="show-only-remote-branches">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink"><span class="section-number">3.1.3. </span>Show only remote branches</a><a class="headerlink" href="#show-only-remote-branches" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch -r
+</pre></div>
+</div>
+</section>
+<section id="show-branches-with-last-commit">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink"><span class="section-number">3.1.4. </span>Show branches with last commit</a><a class="headerlink" href="#show-branches-with-last-commit" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch -v
+</pre></div>
+</div>
+</section>
+</section>
+<section id="create-new-branch">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink"><span class="section-number">3.2. </span>Create New Branch</a><a class="headerlink" href="#create-new-branch" title="Link to this heading"></a></h2>
+<section id="create-branch-stay-on-current-branch">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink"><span class="section-number">3.2.1. </span>Create branch (stay on current branch)</a><a class="headerlink" href="#create-branch-stay-on-current-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch feature/demo
+</pre></div>
+</div>
+<p>This creates a new branch pointer at your current HEAD, <strong>does not switch into it</strong>.</p>
+</section>
+<section id="create-and-switch-to-new-branch-recommended">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink"><span class="section-number">3.2.2. </span>Create and switch to new branch (recommended)</a><a class="headerlink" href="#create-and-switch-to-new-branch-recommended" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch -c feature/demo
+</pre></div>
+</div>
+<p>Older equivalent (still widely used):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git checkout -b feature/demo
+</pre></div>
+</div>
+</section>
+<section id="create-branch-from-a-specific-commit-tag-other-branch">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink"><span class="section-number">3.2.3. </span>Create branch from a specific commit / tag / other branch</a><a class="headerlink" href="#create-branch-from-a-specific-commit-tag-other-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch -c hotfix/issue-123 7a2bc91
+git switch -c hotfix/issue-123 main
+</pre></div>
+</div>
+</section>
+</section>
+<section id="switch-between-branches">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink"><span class="section-number">3.3. </span>Switch Between Branches</a><a class="headerlink" href="#switch-between-branches" title="Link to this heading"></a></h2>
+<section id="switch-to-an-existing-branch">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink"><span class="section-number">3.3.1. </span>Switch to an existing branch</a><a class="headerlink" href="#switch-to-an-existing-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch main
+</pre></div>
+</div>
+<p>Legacy checkout syntax:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git checkout main
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Uncommitted modified files will be carried over to the target branch if there is no conflict.
+Commit or stash changes before switching to avoid unexpected behaviour.</p>
+</div>
+</section>
+<section id="quick-switch-back-to-previous-branch">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink"><span class="section-number">3.3.2. </span>Quick switch back to previous branch</a><a class="headerlink" href="#quick-switch-back-to-previous-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch -
+</pre></div>
+</div>
+</section>
+</section>
+<section id="rename-branch">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink"><span class="section-number">3.4. </span>Rename Branch</a><a class="headerlink" href="#rename-branch" title="Link to this heading"></a></h2>
+<section id="rename-current-local-branch">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink"><span class="section-number">3.4.1. </span>Rename current local branch</a><a class="headerlink" href="#rename-current-local-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch -m new-branch-name
+</pre></div>
+</div>
+</section>
+<section id="rename-a-different-local-branch">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink"><span class="section-number">3.4.2. </span>Rename a different local branch</a><a class="headerlink" href="#rename-a-different-local-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch -m old-name new-name
+</pre></div>
+</div>
+</section>
+<section id="push-renamed-branch-and-clean-old-remote-name">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink"><span class="section-number">3.4.3. </span>Push renamed branch and clean old remote name</a><a class="headerlink" href="#push-renamed-branch-and-clean-old-remote-name" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push origin-remote new-branch-name
+git push origin-remote --delete old-name
+</pre></div>
+</div>
+</section>
+</section>
+<section id="merge-branches">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink"><span class="section-number">3.5. </span>Merge Branches</a><a class="headerlink" href="#merge-branches" title="Link to this heading"></a></h2>
+<section id="basic-merge-workflow">
+<h3><a class="toc-backref" href="#id18" role="doc-backlink"><span class="section-number">3.5.1. </span>Basic merge workflow</a><a class="headerlink" href="#basic-merge-workflow" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Switch to the target branch (usually <code class="docutils literal notranslate"><span class="pre">main</span></code>):</p></li>
+</ol>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch main
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Pull latest remote changes:</p></li>
+</ol>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git pull origin-remote main
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Merge your feature branch into main:</p></li>
+</ol>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git merge feature/demo
+</pre></div>
+</div>
+</section>
+<section id="merge-with-no-ff-force-merge-commit-preserve-branch-history">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink"><span class="section-number">3.5.2. </span>Merge with –no-ff (force merge commit, preserve branch history)</a><a class="headerlink" href="#merge-with-no-ff-force-merge-commit-preserve-branch-history" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git merge --no-ff feature/demo
+</pre></div>
+</div>
+<p>Use this when you want to clearly mark where a feature branch was merged.</p>
+</section>
+<section id="resolve-merge-conflicts">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink"><span class="section-number">3.5.3. </span>Resolve merge conflicts</a><a class="headerlink" href="#resolve-merge-conflicts" title="Link to this heading"></a></h3>
+<p>When conflict appears, Git will stop merging.
+Conflict markers <code class="docutils literal notranslate"><span class="pre">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span></code> / <code class="docutils literal notranslate"><span class="pre">=======</span></code> / <code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span></code> are inserted in files.</p>
+<p>Steps:
+1. Edit files to resolve conflicts
+2. Stage resolved files</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git add .
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Complete merge commit</p></li>
+</ol>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git commit
+</pre></div>
+</div>
+</section>
+<section id="abort-merge-cancel-merge-operation">
+<h3><a class="toc-backref" href="#id21" role="doc-backlink"><span class="section-number">3.5.4. </span>Abort merge (cancel merge operation)</a><a class="headerlink" href="#abort-merge-cancel-merge-operation" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git merge --abort
+</pre></div>
+</div>
+<p>Legacy equivalent:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git reset --merge
+</pre></div>
+</div>
+</section>
+</section>
+<section id="delete-branches">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink"><span class="section-number">3.6. </span>Delete Branches</a><a class="headerlink" href="#delete-branches" title="Link to this heading"></a></h2>
+<section id="delete-local-branch-safe-only-if-merged">
+<h3><a class="toc-backref" href="#id23" role="doc-backlink"><span class="section-number">3.6.1. </span>Delete local branch (safe, only if merged)</a><a class="headerlink" href="#delete-local-branch-safe-only-if-merged" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch -d feature/demo
+</pre></div>
+</div>
+</section>
+<section id="force-delete-local-branch-unmerged-changes-will-be-lost">
+<h3><a class="toc-backref" href="#id24" role="doc-backlink"><span class="section-number">3.6.2. </span>Force delete local branch (unmerged changes will be lost)</a><a class="headerlink" href="#force-delete-local-branch-unmerged-changes-will-be-lost" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch -D feature/demo
+</pre></div>
+</div>
+</section>
+<section id="delete-remote-branch">
+<h3><a class="toc-backref" href="#id25" role="doc-backlink"><span class="section-number">3.6.3. </span>Delete remote branch</a><a class="headerlink" href="#delete-remote-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push origin-remote --delete feature/demo
+</pre></div>
+</div>
+</section>
+</section>
+<section id="track-remote-branches">
+<h2><a class="toc-backref" href="#id26" role="doc-backlink"><span class="section-number">3.7. </span>Track Remote Branches</a><a class="headerlink" href="#track-remote-branches" title="Link to this heading"></a></h2>
+<section id="set-upstream-when-pushing-new-branch">
+<h3><a class="toc-backref" href="#id27" role="doc-backlink"><span class="section-number">3.7.1. </span>Set upstream when pushing new branch</a><a class="headerlink" href="#set-upstream-when-pushing-new-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push -u origin-remote feature/demo
+</pre></div>
+</div>
+<p>After setting upstream, later push / pull can be simplified:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push
+git pull
+</pre></div>
+</div>
+</section>
+<section id="change-upstream-tracking-branch">
+<h3><a class="toc-backref" href="#id28" role="doc-backlink"><span class="section-number">3.7.2. </span>Change upstream tracking branch</a><a class="headerlink" href="#change-upstream-tracking-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch --set-upstream-to=origin-remote/main main
+</pre></div>
+</div>
+</section>
+<section id="remove-stale-remote-tracking-references">
+<h3><a class="toc-backref" href="#id29" role="doc-backlink"><span class="section-number">3.7.3. </span>Remove stale remote tracking references</a><a class="headerlink" href="#remove-stale-remote-tracking-references" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git fetch --prune
+</pre></div>
+</div>
+</section>
+</section>
+<section id="rebase-alternative-to-merge">
+<h2><a class="toc-backref" href="#id30" role="doc-backlink"><span class="section-number">3.8. </span>Rebase (alternative to merge)</a><a class="headerlink" href="#rebase-alternative-to-merge" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Rebase rewrites commit history. <strong>Do not rebase public/shared branches.</strong></p>
+</div>
+<section id="rebase-feature-branch-onto-main">
+<h3><a class="toc-backref" href="#id31" role="doc-backlink"><span class="section-number">3.8.1. </span>Rebase feature branch onto main</a><a class="headerlink" href="#rebase-feature-branch-onto-main" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Switch to feature branch:</p></li>
+</ol>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch feature/demo
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Rebase:</p></li>
+</ol>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git rebase main
+</pre></div>
+</div>
+<p>If conflict occurs during rebase:
+- Resolve file conflicts
+- <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">.</span></code>
+- Continue rebase:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git rebase --continue
+</pre></div>
+</div>
+<p>Abort rebase:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git rebase --abort
+</pre></div>
+</div>
+</section>
+</section>
+<section id="typical-feature-branch-workflow">
+<h2><a class="toc-backref" href="#id32" role="doc-backlink"><span class="section-number">3.9. </span>Typical Feature Branch Workflow</a><a class="headerlink" href="#typical-feature-branch-workflow" title="Link to this heading"></a></h2>
+<section id="step-1-sync-main">
+<h3><a class="toc-backref" href="#id33" role="doc-backlink"><span class="section-number">3.9.1. </span>Step 1: Sync main</a><a class="headerlink" href="#step-1-sync-main" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch main
+git pull origin-remote main
+</pre></div>
+</div>
+</section>
+<section id="step-2-create-feature-branch">
+<h3><a class="toc-backref" href="#id34" role="doc-backlink"><span class="section-number">3.9.2. </span>Step 2: Create feature branch</a><a class="headerlink" href="#step-2-create-feature-branch" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch -c feature/my-new-feature
+</pre></div>
+</div>
+</section>
+<section id="step-3-commit-changes">
+<h3><a class="toc-backref" href="#id35" role="doc-backlink"><span class="section-number">3.9.3. </span>Step 3: Commit changes</a><a class="headerlink" href="#step-3-commit-changes" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git add .
+git commit -m <span class="s2">"feat: implement new feature"</span>
+</pre></div>
+</div>
+</section>
+<section id="step-4-push-and-set-upstream">
+<h3><a class="toc-backref" href="#id36" role="doc-backlink"><span class="section-number">3.9.4. </span>Step 4: Push and set upstream</a><a class="headerlink" href="#step-4-push-and-set-upstream" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git push -u origin-remote feature/my-new-feature
+</pre></div>
+</div>
+</section>
+<section id="step-5-after-review-merge-into-main">
+<h3><a class="toc-backref" href="#id37" role="doc-backlink"><span class="section-number">3.9.5. </span>Step 5: After review, merge into main</a><a class="headerlink" href="#step-5-after-review-merge-into-main" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git switch main
+git pull origin-remote main
+git merge --no-ff feature/my-new-feature
+git push origin-remote main
+</pre></div>
+</div>
+</section>
+<section id="step-6-clean-up">
+<h3><a class="toc-backref" href="#id38" role="doc-backlink"><span class="section-number">3.9.6. </span>Step 6: Clean up</a><a class="headerlink" href="#step-6-clean-up" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git branch -d feature/my-new-feature
+git push origin-remote --delete feature/my-new-feature
+</pre></div>
+</div>
+</section>
+</section>
+<section id="troubleshooting">
+<h2><a class="toc-backref" href="#id39" role="doc-backlink"><span class="section-number">3.10. </span>Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<section id="error-cannot-switch-branch-you-have-uncommitted-changes">
+<h3><a class="toc-backref" href="#id40" role="doc-backlink"><span class="section-number">3.10.1. </span>error: cannot switch branch: you have uncommitted changes</a><a class="headerlink" href="#error-cannot-switch-branch-you-have-uncommitted-changes" title="Link to this heading"></a></h3>
+<p>Option 1: commit</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git commit -m <span class="s2">"save work"</span>
+</pre></div>
+</div>
+<p>Option 2: stash temporarily</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git stash
+git switch main
+git stash pop
+</pre></div>
+</div>
+</section>
+<section id="non-fast-forward-when-pushing-branch">
+<h3><a class="toc-backref" href="#id41" role="doc-backlink"><span class="section-number">3.10.2. </span>non-fast-forward when pushing branch</a><a class="headerlink" href="#non-fast-forward-when-pushing-branch" title="Link to this heading"></a></h3>
+<p>Remote branch has new commits. Pull or rebase first:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git pull --rebase origin-remote feature/demo
+</pre></div>
+</div>
+</section>
+<section id="refusing-to-merge-unrelated-histories">
+<h3><a class="toc-backref" href="#id42" role="doc-backlink"><span class="section-number">3.10.3. </span>refusing to merge unrelated histories</a><a class="headerlink" href="#refusing-to-merge-unrelated-histories" title="Link to this heading"></a></h3>
+<p>You saw this error earlier. Use only for initial repository joining:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git pull origin-remote main --allow-unrelated-histories
+</pre></div>
+</div>
+</section>
+<section id="branch-not-shown-after-remote-delete">
+<h3><a class="toc-backref" href="#id43" role="doc-backlink"><span class="section-number">3.10.4. </span>Branch not shown after remote delete</a><a class="headerlink" href="#branch-not-shown-after-remote-delete" title="Link to this heading"></a></h3>
+<p>Run prune to clean stale remote tracking entries:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git fetch --prune
+</pre></div>
+</div>
+</section>
+<section id="remote-rejected-refusing-to-delete-the-current-branch-local-bare-repository">
+<h3><a class="toc-backref" href="#id44" role="doc-backlink"><span class="section-number">3.10.5. </span>remote rejected: refusing to delete the current branch (local bare repository)</a><a class="headerlink" href="#remote-rejected-refusing-to-delete-the-current-branch-local-bare-repository" title="Link to this heading"></a></h3>
+<p>Message: <code class="docutils literal notranslate"><span class="pre">refusing</span> <span class="pre">to</span> <span class="pre">delete</span> <span class="pre">the</span> <span class="pre">current</span> <span class="pre">branch:</span> <span class="pre">refs/heads/master</span></code></p>
+<section id="reason">
+<h4><span class="section-number">3.10.5.1. </span>Reason<a class="headerlink" href="#reason" title="Link to this heading"></a></h4>
+<p>The command <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">symbolic-ref</span> <span class="pre">refs/remotes/&lt;remote&gt;/HEAD</span></code> only updates your local tracking metadata, <strong>it does NOT change the HEAD inside the bare remote repository</strong>.
+The bare repository itself still has HEAD pointing to master, Git blocks deletion for safety.</p>
+</section>
+<section id="solution-for-local-disk-bare-repo">
+<h4><span class="section-number">3.10.5.2. </span>Solution for local disk bare repo<a class="headerlink" href="#solution-for-local-disk-bare-repo" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Navigate into the bare repository folder on disk:</p></li>
+</ol>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> /d <span class="p">&lt;</span>the local disk bare repository folder&gt;
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Update the bare repository HEAD to main:</p></li>
+</ol>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git symbolic-ref HEAD refs/heads/main
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Return to your working repository and delete the remote branch:</p></li>
+</ol>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> /d <span class="p">&lt;</span>the local disk working repository folder&gt;
+git push origin-local --delete master
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>Clean stale remote tracking references:</p></li>
+</ol>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git fetch --prune origin-local
+</pre></div>
+</div>
+</section>
+<section id="warning">
+<h4><span class="section-number">3.10.5.3. </span>Warning<a class="headerlink" href="#warning" title="Link to this heading"></a></h4>
+<p>Setting <code class="docutils literal notranslate"><span class="pre">receive.denyDeleteCurrent=ignore</span></code> bypasses this protection, use only for private local bare repositories.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../01-install/git-install.html#git-install"><span class="std std-ref">Git Installation Guide for Windows</span></a></p></li>
+<li><p><a class="reference internal" href="../01-install/configuration.html#git-configuration"><span class="std std-ref">Git Configuration Guide</span></a></p></li>
+<li><p>Git official branch docs: <a class="reference external" href="https://git-scm.com/docs/git-branch">https://git-scm.com/docs/git-branch</a></p></li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../01-install/configuration.html" class="btn btn-neutral float-left" title="2. Git Configuration Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="git-repository.html" class="btn btn-neutral float-right" title="4. Git Repository Workflow Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, David G..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

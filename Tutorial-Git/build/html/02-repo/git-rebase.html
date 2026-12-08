@@ -1,0 +1,313 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Git Rebase &mdash; Tutorial Git 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom-theme.css?v=4a4824cc" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6. Configure Git SSH Remote Push Directory" href="git-ssh-remote.html" />
+    <link rel="prev" title="4. Git Repository Workflow Guide" href="git-repository.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Tutorial Git
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../01-install/git-install.html">1. <span class="sd-text-primary sd-font-weight-bold">Git</span> Installation Guide for Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../01-install/configuration.html">2. Git Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git-branch.html">3. Git Branch Workflow Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="git-repository.html">4. Git Repository Workflow Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. Git Rebase</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">5.1. Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#basic-concept">5.1.1. Basic Concept</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#syntax">5.1.1.1. Syntax</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#common-workflow-rebase-feature-branch-onto-main">5.1.2. Common Workflow: Rebase feature branch onto main</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#step-1-switch-to-your-feature-branch">5.1.2.1. Step 1: Switch to your feature branch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-2-fetch-latest-remote-changes">5.1.2.2. Step 2: Fetch latest remote changes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-rebase-on-top-of-origin-main">5.1.2.3. Step 3: Rebase on top of origin/main</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-handle-conflicts-during-rebase">5.1.2.4. Step 4: Handle conflicts during rebase</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#interactive-rebase-edit-squash-reorder-commits">5.1.3. Interactive Rebase (edit, squash, reorder commits)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rebase-vs-merge-comparison">5.1.4. Rebase vs Merge Comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#git-merge">5.1.4.1. git merge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">5.1.4.2. git rebase</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#push-after-successful-local-rebase-force-push-use-carefully">5.1.5. Push after successful local rebase (force push, use carefully)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">5.1.6. Troubleshooting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#case-1-accidentally-rebased-pushed-shared-branch">5.1.6.1. Case 1: accidentally rebased pushed shared branch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#case-2-stuck-in-rebase-mode">5.1.6.2. Case 2: stuck in rebase mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#case-3-rebase-reports-nothing-to-do">5.1.6.3. Case 3: rebase reports nothing to do</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="git-ssh-remote.html">6. Configure Git SSH Remote Push Directory</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Tutorial Git</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>Git Rebase</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="title-center h1" id="git-rebase">
+<span id="id1"></span><h1><span class="section-number">5. </span>Git Rebase<a class="headerlink" href="#git-rebase" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2><span class="section-number">5.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span></code> rewrites commit history. It replays commits from your current branch on top of another base branch.
+It produces a linear commit graph, different from <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">merge</span></code> which creates merge commits.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<ul class="simple">
+<li><p><strong>Never rebase commits that have already been pushed to shared remote branches.</strong></p></li>
+<li><p>Rebasing rewrites commit hashes and will break collaborators’ local copies.</p></li>
+<li><p>Safe rule: only rebase local, unpushed commits.</p></li>
+</ul>
+</div>
+<section id="basic-concept">
+<h3><span class="section-number">5.1.1. </span>Basic Concept<a class="headerlink" href="#basic-concept" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Merge: keeps original history, adds a new merge commit.</p></li>
+<li><p>Rebase: moves your branch base, replays your commits one by one onto the target branch, linear history.</p></li>
+</ul>
+<section id="syntax">
+<h4><span class="section-number">5.1.1.1. </span>Syntax<a class="headerlink" href="#syntax" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rebase<span class="w"> </span>&lt;base-branch&gt;
+</pre></div>
+</div>
+</section>
+</section>
+<section id="common-workflow-rebase-feature-branch-onto-main">
+<h3><span class="section-number">5.1.2. </span>Common Workflow: Rebase feature branch onto main<a class="headerlink" href="#common-workflow-rebase-feature-branch-onto-main" title="Link to this heading"></a></h3>
+<section id="step-1-switch-to-your-feature-branch">
+<h4><span class="section-number">5.1.2.1. </span>Step 1: Switch to your feature branch<a class="headerlink" href="#step-1-switch-to-your-feature-branch" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>feature/login-page
+<span class="c1"># or</span>
+git<span class="w"> </span>switch<span class="w"> </span>feature/login-page
+</pre></div>
+</div>
+</section>
+<section id="step-2-fetch-latest-remote-changes">
+<h4><span class="section-number">5.1.2.2. </span>Step 2: Fetch latest remote changes<a class="headerlink" href="#step-2-fetch-latest-remote-changes" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>fetch<span class="w"> </span>origin
+</pre></div>
+</div>
+</section>
+<section id="step-3-rebase-on-top-of-origin-main">
+<h4><span class="section-number">5.1.2.3. </span>Step 3: Rebase on top of origin/main<a class="headerlink" href="#step-3-rebase-on-top-of-origin-main" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rebase<span class="w"> </span>origin/main
+</pre></div>
+</div>
+</section>
+<section id="step-4-handle-conflicts-during-rebase">
+<h4><span class="section-number">5.1.2.4. </span>Step 4: Handle conflicts during rebase<a class="headerlink" href="#step-4-handle-conflicts-during-rebase" title="Link to this heading"></a></h4>
+<p>When conflict appears, git pauses rebase:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># edit conflicted files, resolve &lt;&lt;&lt;&lt;&lt;&lt;&lt; markers</span>
+git<span class="w"> </span>add<span class="w"> </span>&lt;resolved-files&gt;
+
+<span class="c1"># continue rebase after resolution</span>
+git<span class="w"> </span>rebase<span class="w"> </span>--continue
+
+<span class="c1"># abort entire rebase and restore original state if needed</span>
+git<span class="w"> </span>rebase<span class="w"> </span>--abort
+</pre></div>
+</div>
+</section>
+</section>
+<section id="interactive-rebase-edit-squash-reorder-commits">
+<h3><span class="section-number">5.1.3. </span>Interactive Rebase (edit, squash, reorder commits)<a class="headerlink" href="#interactive-rebase-edit-squash-reorder-commits" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># rebase last N commits interactively, example last 3 commits</span>
+git<span class="w"> </span>rebase<span class="w"> </span>-i<span class="w"> </span>HEAD~3
+</pre></div>
+</div>
+<p>Editor opens with commit list:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pick</span> <span class="n">abc123</span> <span class="n">first</span> <span class="n">commit</span> <span class="n">message</span>
+<span class="n">pick</span> <span class="n">def456</span> <span class="n">second</span> <span class="n">commit</span> <span class="n">message</span>
+<span class="n">pick</span> <span class="n">ghi789</span> <span class="n">third</span> <span class="n">commit</span> <span class="n">message</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt>Available commands:</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pick</span></code>: keep commit as-is</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reword</span></code>: change commit message only</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">edit</span></code>: pause rebase to modify commit content</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">squash</span></code>: combine this commit into previous one, combine messages</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fixup</span></code>: combine into previous one, discard this commit’s message</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">drop</span></code>: delete this commit</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>After save and close editor, git applies your interactive rebase plan.</p>
+</div>
+</section>
+<section id="rebase-vs-merge-comparison">
+<h3><span class="section-number">5.1.4. </span>Rebase vs Merge Comparison<a class="headerlink" href="#rebase-vs-merge-comparison" title="Link to this heading"></a></h3>
+<section id="git-merge">
+<h4><span class="section-number">5.1.4.1. </span>git merge<a class="headerlink" href="#git-merge" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>feature
+git<span class="w"> </span>merge<span class="w"> </span>main
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Preserves full history</p></li>
+<li><p>Creates merge commit</p></li>
+<li><p>Safe for shared branches</p></li>
+<li><p>Graph has forks and merge nodes</p></li>
+</ul>
+</section>
+<section id="id2">
+<h4><span class="section-number">5.1.4.2. </span>git rebase<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>feature
+git<span class="w"> </span>rebase<span class="w"> </span>main
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Rewrites commit history</p></li>
+<li><p>No extra merge commit</p></li>
+<li><p>Linear, clean log</p></li>
+<li><p>UNSAFE on pushed shared branches</p></li>
+</ul>
+</section>
+</section>
+<section id="push-after-successful-local-rebase-force-push-use-carefully">
+<h3><span class="section-number">5.1.5. </span>Push after successful local rebase (force push, use carefully)<a class="headerlink" href="#push-after-successful-local-rebase-force-push-use-carefully" title="Link to this heading"></a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Force push overwrites remote branch. Only use this on your own private feature branch.</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span>--force-with-lease<span class="w"> </span>origin<span class="w"> </span>feature/login-page
+</pre></div>
+</div>
+<p>Prefer <code class="docutils literal notranslate"><span class="pre">--force-with-lease</span></code> over plain <code class="docutils literal notranslate"><span class="pre">--force</span></code>, it checks remote has no new commits you have not fetched yet.</p>
+</section>
+<section id="troubleshooting">
+<h3><span class="section-number">5.1.6. </span>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h3>
+<section id="case-1-accidentally-rebased-pushed-shared-branch">
+<h4><span class="section-number">5.1.6.1. </span>Case 1: accidentally rebased pushed shared branch<a class="headerlink" href="#case-1-accidentally-rebased-pushed-shared-branch" title="Link to this heading"></a></h4>
+<p>Stop force push. Notify team, or revert to merge workflow.</p>
+</section>
+<section id="case-2-stuck-in-rebase-mode">
+<h4><span class="section-number">5.1.6.2. </span>Case 2: stuck in rebase mode<a class="headerlink" href="#case-2-stuck-in-rebase-mode" title="Link to this heading"></a></h4>
+<p>Check status:
+.. code-block:: bash</p>
+<blockquote>
+<div><p>git status</p>
+</div></blockquote>
+<p>If you do not want to proceed:
+.. code-block:: bash</p>
+<blockquote>
+<div><p>git rebase –abort</p>
+</div></blockquote>
+</section>
+<section id="case-3-rebase-reports-nothing-to-do">
+<h4><span class="section-number">5.1.6.3. </span>Case 3: rebase reports nothing to do<a class="headerlink" href="#case-3-rebase-reports-nothing-to-do" title="Link to this heading"></a></h4>
+<p>Your current branch is already up-to-date with the target base branch, no commits to replay.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not rebase commits that have already been pushed to shared remote branches.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../01-install/git-install.html#git-install"><span class="std std-ref">Git Installation Guide for Windows</span></a></p></li>
+<li><p><a class="reference internal" href="../01-install/configuration.html#git-configuration"><span class="std std-ref">Git Configuration Guide</span></a></p></li>
+<li><p><a class="reference internal" href="git-branch.html#git-branch"><span class="std std-ref">Git Branch Workflow Guide</span></a></p></li>
+<li><p>GitLab SSH documentation: <a class="reference external" href="https://docs.gitlab.com/ee/user/ssh.html">https://docs.gitlab.com/ee/user/ssh.html</a></p></li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="git-repository.html" class="btn btn-neutral float-left" title="4. Git Repository Workflow Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="git-ssh-remote.html" class="btn btn-neutral float-right" title="6. Configure Git SSH Remote Push Directory" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, David G..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

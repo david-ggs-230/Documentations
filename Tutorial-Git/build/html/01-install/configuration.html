@@ -1,0 +1,433 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Git Configuration Guide &mdash; Tutorial Git 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom-theme.css?v=4a4824cc" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3. Git Branch Workflow Guide" href="../02-repo/git-branch.html" />
+    <link rel="prev" title="1. Git Installation Guide for Windows" href="git-install.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Tutorial Git
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="git-install.html">1. <span class="sd-text-primary sd-font-weight-bold">Git</span> Installation Guide for Windows</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. Git Configuration Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-scope-levels">2.1. Configuration Scope Levels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#read-and-inspect-config">2.2. Read and Inspect Config</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#list-config-values">2.2.1. List config values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#edit-config-file-interactively">2.2.2. Edit config file interactively</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#basic-identity-settings-required">2.3. Basic Identity Settings (Required)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#line-ending-configuration-windows-critical">2.4. Line Ending Configuration (Windows Critical)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#optional-set-file-mode-handling">2.4.1. Optional: set file mode handling</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#default-branch-name">2.5. Default Branch Name</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#editor-configuration">2.6. Editor Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#remote-proxy-settings">2.7. Remote &amp; Proxy Settings</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#remote-url">2.7.1. Remote URL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#http-proxy">2.7.2. HTTP proxy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#pull-behaviour">2.8. Pull Behaviour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#credential-helper-windows-credential-manager">2.9. Credential Helper (Windows Credential Manager)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#diff-pager-settings">2.10. Diff &amp; Pager Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#common-useful-aliases">2.11. Common Useful Aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#unset-delete-configuration-entry">2.12. Unset / Delete Configuration Entry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting">2.13. Troubleshooting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#config-changes-not-taking-effect">2.13.1. Config changes not taking effect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#identity-wrong-in-commits">2.13.2. Identity wrong in commits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ssh-key-not-picked-up">2.13.3. SSH key not picked up</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../02-repo/git-branch.html">3. Git Branch Workflow Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02-repo/git-repository.html">4. Git Repository Workflow Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02-repo/git-rebase.html">5. Git Rebase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02-repo/git-ssh-remote.html">6. Configure Git SSH Remote Push Directory</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Tutorial Git</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2. </span>Git Configuration Guide</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="title-center h1" id="git-configuration-guide">
+<span id="git-configuration"></span><h1><span class="section-number">2. </span>Git Configuration Guide<a class="headerlink" href="#git-configuration-guide" title="Link to this heading"></a></h1>
+<p>This document covers Git configuration scope, common settings, commands,
+and best practices for Windows (both installed Git and portable ZIP Git).
+All commands work in <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code>, PowerShell, and Git Bash.</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#configuration-scope-levels" id="id1">Configuration Scope Levels</a></p></li>
+<li><p><a class="reference internal" href="#read-and-inspect-config" id="id2">Read and Inspect Config</a></p>
+<ul>
+<li><p><a class="reference internal" href="#list-config-values" id="id3">List config values</a></p></li>
+<li><p><a class="reference internal" href="#edit-config-file-interactively" id="id4">Edit config file interactively</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#basic-identity-settings-required" id="id5">Basic Identity Settings (Required)</a></p></li>
+<li><p><a class="reference internal" href="#line-ending-configuration-windows-critical" id="id6">Line Ending Configuration (Windows Critical)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#optional-set-file-mode-handling" id="id7">Optional: set file mode handling</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#default-branch-name" id="id8">Default Branch Name</a></p></li>
+<li><p><a class="reference internal" href="#editor-configuration" id="id9">Editor Configuration</a></p></li>
+<li><p><a class="reference internal" href="#remote-proxy-settings" id="id10">Remote &amp; Proxy Settings</a></p>
+<ul>
+<li><p><a class="reference internal" href="#remote-url" id="id11">Remote URL</a></p></li>
+<li><p><a class="reference internal" href="#http-proxy" id="id12">HTTP proxy</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#pull-behaviour" id="id13">Pull Behaviour</a></p></li>
+<li><p><a class="reference internal" href="#credential-helper-windows-credential-manager" id="id14">Credential Helper (Windows Credential Manager)</a></p></li>
+<li><p><a class="reference internal" href="#diff-pager-settings" id="id15">Diff &amp; Pager Settings</a></p></li>
+<li><p><a class="reference internal" href="#common-useful-aliases" id="id16">Common Useful Aliases</a></p></li>
+<li><p><a class="reference internal" href="#unset-delete-configuration-entry" id="id17">Unset / Delete Configuration Entry</a></p></li>
+<li><p><a class="reference internal" href="#troubleshooting" id="id18">Troubleshooting</a></p>
+<ul>
+<li><p><a class="reference internal" href="#config-changes-not-taking-effect" id="id19">Config changes not taking effect</a></p></li>
+<li><p><a class="reference internal" href="#identity-wrong-in-commits" id="id20">Identity wrong in commits</a></p></li>
+<li><p><a class="reference internal" href="#ssh-key-not-picked-up" id="id21">SSH key not picked up</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="configuration-scope-levels">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink"><span class="section-number">2.1. </span>Configuration Scope Levels</a><a class="headerlink" href="#configuration-scope-levels" title="Link to this heading"></a></h2>
+<p>Git uses three layered configuration scopes. Settings in lower scope override higher scope.</p>
+<ol class="arabic">
+<li><p><strong>System (all users on machine)</strong>
+Applies to every user and every repository on this Windows host.
+Requires administrator privileges to modify.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --system <span class="p">&lt;</span>key<span class="p">&gt;</span> &lt;value&gt;
+</pre></div>
+</div>
+<p>File location:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Installed Git: <code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files\Git\etc\gitconfig</span></code></p></li>
+<li><p>Portable Git: <code class="docutils literal notranslate"><span class="pre">&lt;PortableGit&gt;\etc\gitconfig</span></code></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Global (user-level, all repos for current Windows user)</strong>
+Most frequently used. Applies to all repositories of the current login user.</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global <span class="p">&lt;</span>key<span class="p">&gt;</span> &lt;value&gt;
+</pre></div>
+</div>
+<p>File location:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">%USERPROFILE%\.gitconfig</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">C:\Users\John\.gitconfig</span></code>)</p>
+</div></blockquote>
+</li>
+<li><p><strong>Local (repository-level)</strong>
+Only valid for the current git repository. Stored inside the repo,
+committed <strong>only if you explicitly add it</strong> (not tracked by default).</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --local <span class="p">&lt;</span>key<span class="p">&gt;</span> &lt;value&gt;
+</pre></div>
+</div>
+<p>File location:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">.git\config</span></code> inside the repository folder.</p>
+</div></blockquote>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you omit <code class="docutils literal notranslate"><span class="pre">--global</span></code> / <code class="docutils literal notranslate"><span class="pre">--system</span></code> / <code class="docutils literal notranslate"><span class="pre">--local</span></code>, Git defaults to <strong>local</strong>.</p>
+</div>
+</section>
+<section id="read-and-inspect-config">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink"><span class="section-number">2.2. </span>Read and Inspect Config</a><a class="headerlink" href="#read-and-inspect-config" title="Link to this heading"></a></h2>
+<section id="list-config-values">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink"><span class="section-number">2.2.1. </span>List config values</a><a class="headerlink" href="#list-config-values" title="Link to this heading"></a></h3>
+<p>List all effective config (merged from system → global → local):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --list
+</pre></div>
+</div>
+<p>Show which file each config entry comes from:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --list --show-origin
+</pre></div>
+</div>
+<p>Inspect a single key:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config user.name
+</pre></div>
+</div>
+</section>
+<section id="edit-config-file-interactively">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink"><span class="section-number">2.2.2. </span>Edit config file interactively</a><a class="headerlink" href="#edit-config-file-interactively" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span># edit global config
+git config --global --edit
+
+# edit local repo config
+git config --local --edit
+</pre></div>
+</div>
+</section>
+</section>
+<section id="basic-identity-settings-required">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink"><span class="section-number">2.3. </span>Basic Identity Settings (Required)</a><a class="headerlink" href="#basic-identity-settings-required" title="Link to this heading"></a></h2>
+<p>Set your name and email (used for commit author metadata):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global user.name <span class="s2">"Your Full Name"</span>
+git config --global user.email <span class="s2">"your.email@example.com"</span>
+</pre></div>
+</div>
+<p>Verify:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global user.name
+git config --global user.email
+</pre></div>
+</div>
+</section>
+<section id="line-ending-configuration-windows-critical">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink"><span class="section-number">2.4. </span>Line Ending Configuration (Windows Critical)</a><a class="headerlink" href="#line-ending-configuration-windows-critical" title="Link to this heading"></a></h2>
+<p>Recommended for Windows (works with both installed and portable Git):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global core.autocrlf true
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">true</span></code>: Checkout Windows-style (CRLF), commit Unix-style (LF).
+Best for cross-platform projects shared with Linux/macOS.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">input</span></code>: Checkout as LF, commit as LF. Use if you only work on Windows
+and all teammates also use LF.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">false</span></code>: Do not convert line endings. Not recommended for mixed OS teams.</p></li>
+</ul>
+<section id="optional-set-file-mode-handling">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink"><span class="section-number">2.4.1. </span>Optional: set file mode handling</a><a class="headerlink" href="#optional-set-file-mode-handling" title="Link to this heading"></a></h3>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global core.filemode false
+</pre></div>
+</div>
+<p>Disables executable permission tracking on Windows (usually desired).</p>
+</section>
+</section>
+<section id="default-branch-name">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink"><span class="section-number">2.5. </span>Default Branch Name</a><a class="headerlink" href="#default-branch-name" title="Link to this heading"></a></h2>
+<p>Set default branch name for newly initialized repositories:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global init.defaultBranch main
+</pre></div>
+</div>
+</section>
+<section id="editor-configuration">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink"><span class="section-number">2.6. </span>Editor Configuration</a><a class="headerlink" href="#editor-configuration" title="Link to this heading"></a></h2>
+<p>Set the default editor used by <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">-i</span></code>, etc.</p>
+<p>VS Code example:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global core.editor <span class="s2">"code --wait"</span>
+</pre></div>
+</div>
+<p>Notepad++ example:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global core.editor <span class="s2">"'C:/Program Files/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin"</span>
+</pre></div>
+</div>
+</section>
+<section id="remote-proxy-settings">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink"><span class="section-number">2.7. </span>Remote &amp; Proxy Settings</a><a class="headerlink" href="#remote-proxy-settings" title="Link to this heading"></a></h2>
+<section id="remote-url">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink"><span class="section-number">2.7.1. </span>Remote URL</a><a class="headerlink" href="#remote-url" title="Link to this heading"></a></h3>
+<p>Set remote name and URL (per repository, local scope):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git remote add origin-remote git@172.16.20.241:documentations/tutorial-git.git
+git remote set-url origin-remote ssh://172.16.20.241/documentations/tutorial-git.git
+</pre></div>
+</div>
+</section>
+<section id="http-proxy">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink"><span class="section-number">2.7.2. </span>HTTP proxy</a><a class="headerlink" href="#http-proxy" title="Link to this heading"></a></h3>
+<p>HTTP proxy (if behind corporate firewall):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global http.proxy http://127.0.0.1:7890
+git config --global https.proxy http://127.0.0.1:7890
+</pre></div>
+</div>
+<p>Clear proxy:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global --unset http.proxy
+git config --global --unset https.proxy
+</pre></div>
+</div>
+</section>
+</section>
+<section id="pull-behaviour">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink"><span class="section-number">2.8. </span>Pull Behaviour</a><a class="headerlink" href="#pull-behaviour" title="Link to this heading"></a></h2>
+<p>Avoid ambiguous merge behaviour when pulling:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global pull.rebase false
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">false</span></code> (default): create merge commit when diverged</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">true</span></code>: rebase your local commits on top of remote</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">merges</span></code>: preserve merge commits while rebasing</p></li>
+</ul>
+</section>
+<section id="credential-helper-windows-credential-manager">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink"><span class="section-number">2.9. </span>Credential Helper (Windows Credential Manager)</a><a class="headerlink" href="#credential-helper-windows-credential-manager" title="Link to this heading"></a></h2>
+<p>Store HTTPS credentials in Windows Credential Manager so you do not retype passwords:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global credential.helper wincred
+</pre></div>
+</div>
+<p>For newer Git for Windows versions:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global credential.helper manager-core
+</pre></div>
+</div>
+</section>
+<section id="diff-pager-settings">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink"><span class="section-number">2.10. </span>Diff &amp; Pager Settings</a><a class="headerlink" href="#diff-pager-settings" title="Link to this heading"></a></h2>
+<p>Disable pager if you prefer plain output in cmd:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global core.pager <span class="s2">""</span>
+</pre></div>
+</div>
+<p>Colour output (enable coloured log/diff in supporting terminals):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global color.ui auto
+</pre></div>
+</div>
+</section>
+<section id="common-useful-aliases">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink"><span class="section-number">2.11. </span>Common Useful Aliases</a><a class="headerlink" href="#common-useful-aliases" title="Link to this heading"></a></h2>
+<p>Add shortcut aliases (global example):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global alias.st status
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.cm <span class="s2">"commit -m"</span>
+git config --global alias.lg <span class="s2">"log --oneline --graph --all"</span>
+</pre></div>
+</div>
+<p>After setting:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git st
+git cm <span class="s2">"feat: add config docs"</span>
+</pre></div>
+</div>
+</section>
+<section id="unset-delete-configuration-entry">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink"><span class="section-number">2.12. </span>Unset / Delete Configuration Entry</a><a class="headerlink" href="#unset-delete-configuration-entry" title="Link to this heading"></a></h2>
+<p>Syntax:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global --unset <span class="p">&lt;</span>key&gt;
+</pre></div>
+</div>
+<p>Example:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global --unset user.email
+</pre></div>
+</div>
+<p>Remove all entries for one key (rare):</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>git config --global --unset-all http.proxy
+</pre></div>
+</div>
+</section>
+<section id="troubleshooting">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink"><span class="section-number">2.13. </span>Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<section id="config-changes-not-taking-effect">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink"><span class="section-number">2.13.1. </span>Config changes not taking effect</a><a class="headerlink" href="#config-changes-not-taking-effect" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Check scope: confirm you used <code class="docutils literal notranslate"><span class="pre">--global</span></code> vs <code class="docutils literal notranslate"><span class="pre">--local</span></code></p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--list</span> <span class="pre">--show-origin</span></code> to see which file provides the active value</p></li>
+<li><p>Local repo config overrides global; global overrides system</p></li>
+</ul>
+</section>
+<section id="identity-wrong-in-commits">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink"><span class="section-number">2.13.2. </span>Identity wrong in commits</a><a class="headerlink" href="#identity-wrong-in-commits" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Commit author is captured <strong>at commit time</strong>. Changing config does not rewrite old commits.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--pretty=format:&quot;%an</span> <span class="pre">&lt;%ae&gt;&quot;</span></code> to inspect author of existing commits.</p></li>
+</ul>
+</section>
+<section id="ssh-key-not-picked-up">
+<h3><a class="toc-backref" href="#id21" role="doc-backlink"><span class="section-number">2.13.3. </span>SSH key not picked up</a><a class="headerlink" href="#ssh-key-not-picked-up" title="Link to this heading"></a></h3>
+<p>SSH identity is handled by OpenSSH / Git Bash ssh-agent, not <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span></code>.
+Check your <code class="docutils literal notranslate"><span class="pre">%USERPROFILE%\.ssh\config</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="git-install.html#git-install"><span class="std std-ref">Git Installation Guide for Windows</span></a></p></li>
+<li><p>Git official config docs: <a class="reference external" href="https://git-scm.com/docs/git-config">https://git-scm.com/docs/git-config</a></p></li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="git-install.html" class="btn btn-neutral float-left" title="1. Git Installation Guide for Windows" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../02-repo/git-branch.html" class="btn btn-neutral float-right" title="3. Git Branch Workflow Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, David G..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

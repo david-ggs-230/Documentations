@@ -1,0 +1,866 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Sphinx Doc Environment &mdash; Tutorial Sphinx Doc 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom-theme.css?v=6a52245e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8d563738"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Tutorial Sphinx Doc documentation" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Tutorial Sphinx Doc
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. Sphinx Doc Environment</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#manual-install">1.1. Manual Install</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#create-sphinx-doc-project">1.1.1. Create Sphinx-Doc Project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sphinx-doc-initialization">1.1.2. Sphinx-Doc Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sphinx-doc-configuration">1.1.3. Sphinx-Doc Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#auto-install">1.2. Auto Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#document-structures">1.3. Document Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-command">1.4. Build Command</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Tutorial Sphinx Doc</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span>Sphinx Doc Environment</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="title-center h1" id="sphinx-doc-environment">
+<span id="install-sphinx-doc"></span><h1><span class="section-number">1. </span>Sphinx Doc Environment<a class="headerlink" href="#sphinx-doc-environment" title="Link to this heading"></a></h1>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#manual-install" id="id6">Manual Install</a></p>
+<ul>
+<li><p><a class="reference internal" href="#create-sphinx-doc-project" id="id7">Create Sphinx-Doc Project</a></p></li>
+<li><p><a class="reference internal" href="#sphinx-doc-initialization" id="id8">Sphinx-Doc Initialization</a></p></li>
+<li><p><a class="reference internal" href="#sphinx-doc-configuration" id="id9">Sphinx-Doc Configuration</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#auto-install" id="id10">Auto Install</a></p></li>
+<li><p><a class="reference internal" href="#document-structures" id="id11">Document Structures</a></p></li>
+<li><p><a class="reference internal" href="#build-command" id="id12">Build Command</a></p></li>
+</ul>
+</nav>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Python 3+</strong> is required!</p>
+</div>
+<section id="manual-install">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink"><span class="section-number">1.1. </span>Manual Install</a><a class="headerlink" href="#manual-install" title="Link to this heading"></a></h2>
+<section id="create-sphinx-doc-project">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink"><span class="section-number">1.1.1. </span>Create Sphinx-Doc Project</a><a class="headerlink" href="#create-sphinx-doc-project" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Create the Sphinx-Doc folder &lt;doc&gt;.</p></li>
+<li><p>Navigate to the &lt;doc&gt; folder.</p></li>
+<li><p>Create and Activate Python virtual environment</p>
+<blockquote>
+<div><div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="linenos">2</span><span class="c1"># Activate the Python virtual environment - Windows</span>
+<span class="linenos">3</span>.venv<span class="se">\S</span>cripts<span class="se">\a</span>ctivate.bat
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Install Sphinx-Doc packages.</p>
+<blockquote>
+<div><div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Installing py packages</span>
+<span class="linenos">2</span>pip<span class="w"> </span>install<span class="w"> </span>-i<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple<span class="w"> </span>-U<span class="w"> </span>sphinx<span class="w"> </span>sphinx_rtd_theme<span class="w"> </span>myst-parser<span class="w"> </span>sphinx-autobuild<span class="w"> </span>sphinx-design
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</section>
+<section id="sphinx-doc-initialization">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink"><span class="section-number">1.1.2. </span>Sphinx-Doc Initialization</a><a class="headerlink" href="#sphinx-doc-initialization" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Run sphinx-quickstart &lt;doc-folder&gt;</p></li>
+<li><p>Generate html build</p></li>
+<li><p>Run command:</p>
+<blockquote>
+<div><div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># interactive</span>
+<span class="linenos"> 2</span>sphinx-quickstart<span class="w"> </span>docs
+<span class="linenos"> 3</span><span class="c1"># Non-interactive</span>
+<span class="linenos"> 4</span>sphinx-quickstart<span class="w"> </span>--sep<span class="w"> </span>--project<span class="o">=</span><span class="s2">"&lt;project-name&gt;"</span><span class="w"> </span>--author<span class="o">=</span><span class="s2">"&lt;author-name&gt;"</span><span class="w"> </span>-v<span class="w"> </span><span class="s2">"&lt;version&gt;"</span><span class="w"> </span>--quiet<span class="w"> </span>docs
+<span class="linenos"> 5</span><span class="c1"># run html build:</span>
+<span class="linenos"> 6</span><span class="c1">#    1. sphinx-build -M html docs/source/ docs/build/</span>
+<span class="linenos"> 7</span><span class="c1">#       # OR</span>
+<span class="linenos"> 8</span><span class="c1">#    2. cd docs &amp;&amp; make clean &amp;&amp; make html</span>
+<span class="linenos"> 9</span><span class="nb">cd</span><span class="w"> </span>docs
+<span class="linenos">10</span>make<span class="w"> </span>clean<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>html
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</section>
+<section id="sphinx-doc-configuration">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink"><span class="section-number">1.1.3. </span>Sphinx-Doc Configuration</a><a class="headerlink" href="#sphinx-doc-configuration" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Modify the conf.py file</p>
+<blockquote>
+<div><div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-number">Listing 1.1 </span><span class="caption-text">contents of the conf.py file</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span># -*- coding: utf-8 -*-
+<span class="linenos"> 2</span># Configuration file for the Sphinx documentation builder.
+<span class="linenos"> 3</span>#
+<span class="linenos"> 4</span># For the full list of built-in configuration values, see the documentation:
+<span class="linenos"> 5</span># https://www.sphinx-doc.org/en/master/usage/configuration.html
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span># -- Project information -----------------------------------------------------
+<span class="linenos"> 8</span># https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>import sphinx_rtd_theme
+<span class="linenos">11</span>project = 'Tutorial Sphinx Doc'
+<span class="linenos">12</span>copyright = '2026, David G.'
+<span class="linenos">13</span>author = 'David G.'
+<span class="linenos">14</span>
+<span class="linenos">15</span>version = '1.0.0'
+<span class="linenos">16</span>release = '1.0.0'
+<span class="linenos">17</span>
+<span class="linenos">18</span># -- General configuration ---------------------------------------------------
+<span class="linenos">19</span># https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
+<span class="linenos">20</span>
+<span class="linenos">21</span>extensions = [
+<span class="linenos">22</span>        'myst_parser',
+<span class="linenos">23</span>        'sphinx_rtd_theme',
+<span class="linenos">24</span>        "sphinx_design"
+<span class="linenos">25</span>    ]
+<span class="linenos">26</span>
+<span class="linenos">27</span>templates_path = ['_templates']
+<span class="linenos">28</span>exclude_patterns = []
+<span class="linenos">29</span>
+<span class="linenos">30</span>myst_enable_extensions = ["colon_fence"]
+<span class="linenos">31</span>numfig = True
+<span class="linenos">32</span>
+<span class="linenos">33</span># -- Options for HTML output -------------------------------------------------
+<span class="linenos">34</span># https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
+<span class="linenos">35</span>
+<span class="linenos">36</span>#html_theme = 'alabaster'
+<span class="linenos">37</span>#html_static_path = ['_static']
+<span class="linenos">38</span>
+<span class="linenos">39</span>
+<span class="linenos">40</span>html_theme = "sphinx_rtd_theme"
+<span class="linenos">41</span># This makes Sphinx render line numbers as separate table gutter (old style)
+<span class="linenos">42</span>html_codeblock_linenos_style = "inline"
+<span class="linenos">43</span>#html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
+<span class="linenos">44</span>#html_theme_path = ["."]
+<span class="linenos">45</span>html_static_path = ['_static']
+<span class="linenos">46</span>html_show_sourcelink = False
+<span class="linenos">47</span>html_css_files = [
+<span class="linenos">48</span>    'css/custom-theme.css'
+<span class="linenos">49</span>    # 'css/bootstrap.min.css'
+<span class="linenos">50</span>]
+<span class="linenos">51</span>html_js_files = [
+<span class="linenos">52</span>    # 'css/bootstrap.min.js'
+<span class="linenos">53</span>]
+<span class="linenos">54</span>html_theme_options = {
+<span class="linenos">55</span>    # 'analytics_id': 'G-XXXXXXXXXX',  #  Provided by Google in your dashboard
+<span class="linenos">56</span>    # 'analytics_anonymize_ip': False,
+<span class="linenos">57</span>
+<span class="linenos">58</span>
+<span class="linenos">59</span>    'logo_only': False,
+<span class="linenos">60</span>    #'display_version': True,
+<span class="linenos">61</span>    'prev_next_buttons_location': 'bottom',
+<span class="linenos">62</span>    'style_external_links': True,
+<span class="linenos">63</span>    'vcs_pageview_mode': '',
+<span class="linenos">64</span>    #'style_nav_header_background': 'white',
+<span class="linenos">65</span>    # Toc options
+<span class="linenos">66</span>    'collapse_navigation': True,
+<span class="linenos">67</span>    'sticky_navigation': True,
+<span class="linenos">68</span>    'navigation_depth': 6,
+<span class="linenos">69</span>    'includehidden': True,
+<span class="linenos">70</span>    'titles_only': False
+<span class="linenos">71</span>}
+<span class="linenos">72</span>
+<span class="linenos">73</span>html_context = {
+<span class="linenos">74</span>    'display_github': False
+<span class="linenos">75</span>}
+</pre></div>
+</div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Create custom-theme.css file</p>
+<blockquote>
+<div><div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Listing 1.2 </span><span class="caption-text">contents of the _static/css/custom-theme.css file</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span>/*.wy-breadcrumbs&gt;li.wy-breadcrumbs-aside {
+<span class="linenos">  2</span>    display: none;
+<span class="linenos">  3</span>}*/
+<span class="linenos">  4</span>.wy-nav-content {
+<span class="linenos">  5</span>   max-width: 90%;
+<span class="linenos">  6</span>   background: #fcfcfc;
+<span class="linenos">  7</span>}
+<span class="linenos">  8</span>.wy-nav-content-wrap {
+<span class="linenos">  9</span>   background: #fcfcfc;
+<span class="linenos"> 10</span>}
+<span class="linenos"> 11</span>.rst-content {
+<span class="linenos"> 12</span>    background-color: transparent;
+<span class="linenos"> 13</span>}
+<span class="linenos"> 14</span>.title-center h1 {
+<span class="linenos"> 15</span>    font-size: 250%;
+<span class="linenos"> 16</span>    margin-top: 0;
+<span class="linenos"> 17</span>    font-weight: 700;
+<span class="linenos"> 18</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 19</span>    text-align: center;
+<span class="linenos"> 20</span>}
+<span class="linenos"> 21</span>p.title-center.h2 {
+<span class="linenos"> 22</span>    font-size: 200%;
+<span class="linenos"> 23</span>    margin-top: 0;
+<span class="linenos"> 24</span>    text-align: center;
+<span class="linenos"> 25</span>    font-weight: 700;
+<span class="linenos"> 26</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 27</span>}
+<span class="linenos"> 28</span>p.title-center.h1 {
+<span class="linenos"> 29</span>    font-size: 250%;
+<span class="linenos"> 30</span>    margin-top: 0;
+<span class="linenos"> 31</span>    font-weight: 700;
+<span class="linenos"> 32</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 33</span>    text-align: center;
+<span class="linenos"> 34</span>}
+<span class="linenos"> 35</span>p.title-center.h6 {
+<span class="linenos"> 36</span>    font-size: 100%;
+<span class="linenos"> 37</span>    margin-top: 0;
+<span class="linenos"> 38</span>    text-align: center;
+<span class="linenos"> 39</span>    font-weight: 700;
+<span class="linenos"> 40</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 41</span>}
+<span class="linenos"> 42</span>p.title-left.h2 {
+<span class="linenos"> 43</span>    font-size: 200%;
+<span class="linenos"> 44</span>    margin-top: 0;
+<span class="linenos"> 45</span>    text-align: left;
+<span class="linenos"> 46</span>    font-weight: 700;
+<span class="linenos"> 47</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 48</span>}
+<span class="linenos"> 49</span>p.title-left.h1 {
+<span class="linenos"> 50</span>    font-size: 250%;
+<span class="linenos"> 51</span>    margin-top: 0;
+<span class="linenos"> 52</span>    font-weight: 700;
+<span class="linenos"> 53</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 54</span>    text-align: left;
+<span class="linenos"> 55</span>}
+<span class="linenos"> 56</span>p.title-left.h3 {
+<span class="linenos"> 57</span>    font-size: 150%;
+<span class="linenos"> 58</span>    margin-top: 0;
+<span class="linenos"> 59</span>    text-align: left;
+<span class="linenos"> 60</span>    font-weight: 700;
+<span class="linenos"> 61</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 62</span>}
+<span class="linenos"> 63</span>p.title-left.h4 {
+<span class="linenos"> 64</span>    font-size: 125%;
+<span class="linenos"> 65</span>    margin-top: 0;
+<span class="linenos"> 66</span>    text-align: left;
+<span class="linenos"> 67</span>    font-weight: 700;
+<span class="linenos"> 68</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 69</span>}
+<span class="linenos"> 70</span>.rst-content div.code-block-caption {
+<span class="linenos"> 71</span>    text-align: left;
+<span class="linenos"> 72</span>}
+<span class="linenos"> 73</span>img.sd-svg-primary { filter: invert(.5) sepia(0.5) saturate(80) hue-rotate(208deg); }
+<span class="linenos"> 74</span>span.sd-text-decoration-line-underline {
+<span class="linenos"> 75</span>    text-decoration-line: underline;
+<span class="linenos"> 76</span>}
+<span class="linenos"> 77</span>/* Fix line‑wrapping and line‑number alignment for new‑style Sphinx pre element */
+<span class="linenos"> 78</span>.wy-nav-content .rst-content .highlight pre {
+<span class="linenos"> 79</span>    white-space: pre-wrap !important;       /* Force text wrapping */
+<span class="linenos"> 80</span>    word-wrap: break-word !important;
+<span class="linenos"> 81</span>    word-break: break-all;
+<span class="linenos"> 82</span>
+<span class="linenos"> 83</span>    /* Core: reserve fixed left gutter for line numbers (2.5em adjustable) */
+<span class="linenos"> 84</span>    padding-left: 3.0em !important;
+<span class="linenos"> 85</span>    position: relative;
+<span class="linenos"> 86</span>}
+<span class="linenos"> 87</span>/* Reposition line‑numbers so they do not participate in text‑wrap layout */
+<span class="linenos"> 88</span>.wy-nav-content .rst-content .highlight pre span.linenos {
+<span class="linenos"> 89</span>    position: absolute;
+<span class="linenos"> 90</span>    left: 0;                     /* Lock line‑numbers inside left padding gutter */
+<span class="linenos"> 91</span>    /* width: 2em;                  Constrain line‑number column width */
+<span class="linenos"> 92</span>    text-align: right;
+<span class="linenos"> 93</span>    padding-right: 0.5em;
+<span class="linenos"> 94</span>    padding-left: 0.5em;
+<span class="linenos"> 95</span>    user-select: none;           /* Prevent selecting line‑numbers during copy */
+<span class="linenos"> 96</span>    display: inline-block;
+<span class="linenos"> 97</span>}
+<span class="linenos"> 98</span>/* Force code block text wrapping */
+<span class="linenos"> 99</span>.wy-nav-content .rst-content .highlight pre {
+<span class="linenos">100</span>white-space: pre-wrap !important;       /* CSS3 */
+<span class="linenos">101</span>white-space: -moz-pre-wrap !important;  /* Firefox */
+<span class="linenos">102</span>white-space: -pre-wrap !important;       /* Opera */
+<span class="linenos">103</span>white-space: -o-pre-wrap !important;     /* Opera */
+<span class="linenos">104</span>word-wrap: break-word !important;        /* IE */
+<span class="linenos">105</span>}
+<span class="linenos">106</span>/* ==========================================================================
+<span class="linenos">107</span>   Sphinx RTD Theme Specific Definition List (&lt;dl&gt;) Spacing Fixes
+<span class="linenos">108</span>   ========================================================================== */
+<span class="linenos">109</span>/* 1. Force the definition block container to collapse vertically */
+<span class="linenos">110</span>.wy-nav-content .rst-content ol dl.simple,
+<span class="linenos">111</span>.wy-nav-content .rst-content dl.simple {
+<span class="linenos">112</span>    margin-top: 0px !important;
+<span class="linenos">113</span>    margin-bottom: 0px !important;
+<span class="linenos">114</span>}
+<span class="linenos">115</span>/* 2. Tighten the space immediately below the "Requirements" header element */
+<span class="linenos">116</span>.wy-nav-content .rst-content dl.simple dt {
+<span class="linenos">117</span>    margin-bottom: 0px !important;
+<span class="linenos">118</span>    display: inline-block; /* Keeps content flow unified */
+<span class="linenos">119</span>}
+<span class="linenos">120</span>/* 3. Pull the sub‑list layout back to the left and eliminate top gaps */
+<span class="linenos">121</span>.wy-nav-content .rst-content dl.simple dd {
+<span class="linenos">122</span>    margin-left: 1.25rem !important; /* Move bullets closer under the term e.g. "Requirements" */
+<span class="linenos">123</span>    margin-top: 2px !important;       /* Tightens the vertical space under header */
+<span class="linenos">124</span>    margin-bottom: 0px !important;
+<span class="linenos">125</span>}
+<span class="linenos">126</span>/* 4. Remove deep padding inside the nested list element block */
+<span class="linenos">127</span>.wy-nav-content .rst-content dl.simple dd ul.simple {
+<span class="linenos">128</span>    margin-top: 0px !important;
+<span class="linenos">129</span>    margin-bottom: 0px !important;
+<span class="linenos">130</span>    padding-left: 0px !important;
+<span class="linenos">131</span>}
+<span class="linenos">132</span>/* 5. Fix internal item paragraph heights inside the list tags */
+<span class="linenos">133</span>.wy-nav-content .rst-content dl.simple dd ul.simple li p,
+<span class="linenos">134</span>.wy-nav-content .rst-content ol li p {
+<span class="linenos">135</span>    margin-top: 0px !important;
+<span class="linenos">136</span>    margin-bottom: 4px !important; /* Standard line gap between bullet text */
+<span class="linenos">137</span>}
+</pre></div>
+</div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</section>
+</section>
+<section id="auto-install">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink"><span class="section-number">1.2. </span>Auto Install</a><a class="headerlink" href="#auto-install" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>Run the setup command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>Usage:<span class="w"> </span>step01-sphinx-doc-init.bat<span class="w"> </span>&lt;docs-folder&gt;<span class="w"> </span>&lt;project-name&gt;<span class="w"> </span>&lt;author-name&gt;<span class="w"> </span>&lt;version&gt;
+<span class="go">step01-sphinx-doc-init.bat Tutorial-SphinxDoc "Tutorial Sphinx Doc" "David G." "1.0.0"</span>
+</pre></div>
+</div>
+</li>
+<li><p>Create the Doc folder and install the dependencies, update the config.py file and configure the .css file: The step01-sphinx-doc-init.bat file</p>
+<blockquote>
+<div><div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Listing 1.3 </span><span class="caption-text">contents of the step01-sphinx-doc-init.bat file</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>@echo off
+<span class="linenos"> 2</span>chcp 65001 &gt;nul
+<span class="linenos"> 3</span>setlocal enabledelayedexpansion
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span>:: ===================== Parameter Check =====================
+<span class="linenos"> 6</span>if "%~4"=="" (
+<span class="linenos"> 7</span>    echo Usage: %~nx0 ^&lt;docs-folder^&gt; ^&lt;project-name^&gt; ^&lt;author-name^&gt; ^&lt;version^&gt;
+<span class="linenos"> 8</span>    echo Example:
+<span class="linenos"> 9</span>    echo    %~nx0 docs "SimpleELN" "Your Name" "0.1.0"
+<span class="linenos">10</span>    pause
+<span class="linenos">11</span>    exit /b 1
+<span class="linenos">12</span>)
+<span class="linenos">13</span>
+<span class="linenos">14</span>set "DOCS_FOLDER=%~1"
+<span class="linenos">15</span>set "PROJECT_NAME=%~2"
+<span class="linenos">16</span>set "AUTHOR_NAME=%~3"
+<span class="linenos">17</span>set "VERSION=%~4"
+<span class="linenos">18</span>
+<span class="linenos">19</span>echo ==============================================
+<span class="linenos">20</span>echo Docs Folder:     %DOCS_FOLDER%
+<span class="linenos">21</span>echo Project:         %PROJECT_NAME%
+<span class="linenos">22</span>echo Author:          %AUTHOR_NAME%
+<span class="linenos">23</span>echo Version:         %VERSION%
+<span class="linenos">24</span>echo ==============================================
+<span class="linenos">25</span>
+<span class="linenos">26</span>:: Create python virtual environment .venv if missing
+<span class="linenos">27</span>if not exist ".venv" (
+<span class="linenos">28</span>    python -m venv .venv
+<span class="linenos">29</span>    echo [OK] Created .venv
+<span class="linenos">30</span>) else (
+<span class="linenos">31</span>    echo [INFO] .venv already exists, skip venv creation
+<span class="linenos">32</span>)
+<span class="linenos">33</span>
+<span class="linenos">34</span>echo [INFO] Install packages from Tsinghua PyPI mirror ...
+<span class="linenos">35</span>call .venv\Scripts\activate.bat
+<span class="linenos">36</span>pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -U sphinx sphinx_rtd_theme myst-parser sphinx-autobuild sphinx-design
+<span class="linenos">37</span>
+<span class="linenos">38</span>:: Run non-interactive sphinx quickstart, skip if conf.py already exists
+<span class="linenos">39</span>if not exist "%DOCS_FOLDER%\conf.py" (
+<span class="linenos">40</span>    sphinx-quickstart --sep --project="%PROJECT_NAME%" --author="%AUTHOR_NAME%" -v "%VERSION%" --quiet "%DOCS_FOLDER%"
+<span class="linenos">41</span>    echo [OK] sphinx-quickstart completed
+<span class="linenos">42</span>) else (
+<span class="linenos">43</span>    echo [INFO] %DOCS_FOLDER%\conf.py exists, skip quickstart
+<span class="linenos">44</span>)
+<span class="linenos">45</span>
+<span class="linenos">46</span>:: Deploy custom‑theme.css BEFORE patching conf.py (conf references this css)
+<span class="linenos">47</span>echo [INFO] Deploy custom‑theme.css assets ...
+<span class="linenos">48</span>python step03-deploy_css.py %DOCS_FOLDER%
+<span class="linenos">49</span>
+<span class="linenos">50</span>echo [INFO] Patching source/conf.py ...
+<span class="linenos">51</span>python step02-patch-config.py %DOCS_FOLDER%
+<span class="linenos">52</span>
+<span class="linenos">53</span>:: --------------------------
+<span class="linenos">54</span>:: Generate helper start_env.bat: activate venv and enter DOCS_FOLDER
+<span class="linenos">55</span>:: --------------------------
+<span class="linenos">56</span>echo [INFO] Generating helper script start_env.bat
+<span class="linenos">57</span>(
+<span class="linenos">58</span>@echo off
+<span class="linenos">59</span>echo chcp 65001 ^&gt;nul
+<span class="linenos">60</span>echo call .venv\Scripts\activate.bat
+<span class="linenos">61</span>echo cd /d "%%~dp0%DOCS_FOLDER%"
+<span class="linenos">62</span>echo echo [OK] venv activated, working dir: %%cd%%
+<span class="linenos">63</span>echo cmd /k
+<span class="linenos">64</span>) &gt; start_env.bat
+<span class="linenos">65</span>
+<span class="linenos">66</span>:: Switch to docs folder and build html
+<span class="linenos">67</span>cd /d "%DOCS_FOLDER%" || (
+<span class="linenos">68</span>    echo [ERROR] Cannot enter %DOCS_FOLDER%
+<span class="linenos">69</span>    pause
+<span class="linenos">70</span>    exit /b 1
+<span class="linenos">71</span>)
+<span class="linenos">72</span>
+<span class="linenos">73</span>echo [INFO] Clean old artifacts and build html docs
+<span class="linenos">74</span>make clean
+<span class="linenos">75</span>make html
+<span class="linenos">76</span>
+<span class="linenos">77</span>echo.
+<span class="linenos">78</span>echo ==============================================
+<span class="linenos">79</span>echo Build finished!
+<span class="linenos">80</span>echo Output: %CD%\_build\html\index.html
+<span class="linenos">81</span>echo ==============================================
+<span class="linenos">82</span>call deactivate
+<span class="linenos">83</span>endlocal
+<span class="linenos">84</span>pause
+</pre></div>
+</div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Update the config.py file: The step02-patch-config.py file</p>
+<blockquote>
+<div><div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Listing 1.4 </span><span class="caption-text">contents of the step02-patch-config.py file</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span>#!/usr/bin/env python3
+<span class="linenos">  2</span>"""
+<span class="linenos">  3</span>Patch sphinx conf.py located at &lt;docs_folder&gt;/source/conf.py
+<span class="linenos">  4</span>Usage: python patch_conf.py &lt;docs_folder_name&gt;
+<span class="linenos">  5</span>Example: python patch_conf.py docs
+<span class="linenos">  6</span>"""
+<span class="linenos">  7</span>import sys
+<span class="linenos">  8</span>import re
+<span class="linenos">  9</span>from pathlib import Path
+<span class="linenos"> 10</span>
+<span class="linenos"> 11</span>
+<span class="linenos"> 12</span>def main():
+<span class="linenos"> 13</span>    if len(sys.argv) != 2:
+<span class="linenos"> 14</span>        print("Usage: python patch_conf.py &lt;docs_folder_name&gt;")
+<span class="linenos"> 15</span>        print("Example: python patch_conf.py docs")
+<span class="linenos"> 16</span>        sys.exit(1)
+<span class="linenos"> 17</span>
+<span class="linenos"> 18</span>    docs_folder_arg = sys.argv[1]
+<span class="linenos"> 19</span>    conf_file: Path = Path(docs_folder_arg) / "source" / "conf.py"
+<span class="linenos"> 20</span>
+<span class="linenos"> 21</span>    if not conf_file.exists():
+<span class="linenos"> 22</span>        print(f"ERROR: Target conf.py not found -&gt; {conf_file.resolve()}")
+<span class="linenos"> 23</span>        sys.exit(1)
+<span class="linenos"> 24</span>
+<span class="linenos"> 25</span>    replace_block = r"""extensions = [
+<span class="linenos"> 26</span>        'myst_parser',
+<span class="linenos"> 27</span>        'sphinx_rtd_theme',
+<span class="linenos"> 28</span>        "sphinx_design"
+<span class="linenos"> 29</span>    ]
+<span class="linenos"> 30</span>
+<span class="linenos"> 31</span>templates_path = ['_templates']
+<span class="linenos"> 32</span>exclude_patterns = []
+<span class="linenos"> 33</span>
+<span class="linenos"> 34</span>myst_enable_extensions = ["colon_fence"]
+<span class="linenos"> 35</span>numfig = True
+<span class="linenos"> 36</span>
+<span class="linenos"> 37</span># -- Options for HTML output -------------------------------------------------
+<span class="linenos"> 38</span># https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
+<span class="linenos"> 39</span>
+<span class="linenos"> 40</span>#html_theme = 'alabaster'
+<span class="linenos"> 41</span>#html_static_path = ['_static']
+<span class="linenos"> 42</span>
+<span class="linenos"> 43</span>
+<span class="linenos"> 44</span>html_theme = "sphinx_rtd_theme"
+<span class="linenos"> 45</span># This makes Sphinx render line numbers as separate table gutter (old style)
+<span class="linenos"> 46</span>html_codeblock_linenos_style = "inline"
+<span class="linenos"> 47</span>#html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
+<span class="linenos"> 48</span>#html_theme_path = ["."]
+<span class="linenos"> 49</span>html_static_path = ['_static']
+<span class="linenos"> 50</span>html_show_sourcelink = False
+<span class="linenos"> 51</span>html_css_files = [
+<span class="linenos"> 52</span>    'css/custom-theme.css'
+<span class="linenos"> 53</span>    # 'css/bootstrap.min.css'
+<span class="linenos"> 54</span>]
+<span class="linenos"> 55</span>html_js_files = [
+<span class="linenos"> 56</span>    # 'css/bootstrap.min.js'
+<span class="linenos"> 57</span>]
+<span class="linenos"> 58</span>html_theme_options = {
+<span class="linenos"> 59</span>    # 'analytics_id': 'G-XXXXXXXXXX',  #  Provided by Google in your dashboard
+<span class="linenos"> 60</span>    # 'analytics_anonymize_ip': False,
+<span class="linenos"> 61</span>
+<span class="linenos"> 62</span>
+<span class="linenos"> 63</span>    'logo_only': False,
+<span class="linenos"> 64</span>    #'display_version': True,
+<span class="linenos"> 65</span>    'prev_next_buttons_location': 'bottom',
+<span class="linenos"> 66</span>    'style_external_links': True,
+<span class="linenos"> 67</span>    'vcs_pageview_mode': '',
+<span class="linenos"> 68</span>    #'style_nav_header_background': 'white',
+<span class="linenos"> 69</span>    # Toc options
+<span class="linenos"> 70</span>    'collapse_navigation': True,
+<span class="linenos"> 71</span>    'sticky_navigation': True,
+<span class="linenos"> 72</span>    'navigation_depth': 6,
+<span class="linenos"> 73</span>    'includehidden': True,
+<span class="linenos"> 74</span>    'titles_only': False
+<span class="linenos"> 75</span>}
+<span class="linenos"> 76</span>
+<span class="linenos"> 77</span>html_context = {
+<span class="linenos"> 78</span>    'display_github': False
+<span class="linenos"> 79</span>}"""
+<span class="linenos"> 80</span>
+<span class="linenos"> 81</span>    content = conf_file.read_text(encoding="utf-8")
+<span class="linenos"> 82</span>
+<span class="linenos"> 83</span>    # Step1: Ensure first line is coding declaration
+<span class="linenos"> 84</span>    lines = content.splitlines()
+<span class="linenos"> 85</span>    if not lines:
+<span class="linenos"> 86</span>        lines = []
+<span class="linenos"> 87</span>    else:
+<span class="linenos"> 88</span>        if lines[0].strip() != "# -*- coding: utf-8 -*-":
+<span class="linenos"> 89</span>            lines.insert(0, "# -*- coding: utf-8 -*-")
+<span class="linenos"> 90</span>    content = "\n".join(lines)
+<span class="linenos"> 91</span>
+<span class="linenos"> 92</span>    # Step2: Insert import sphinx_rtd_theme before project = "..."
+<span class="linenos"> 93</span>    project_pattern = re.compile(r"(^.*project\s*=\s*[\"'].*[\"'])", re.MULTILINE)
+<span class="linenos"> 94</span>    proj_match = project_pattern.search(content)
+<span class="linenos"> 95</span>    if proj_match and "import sphinx_rtd_theme" not in content:
+<span class="linenos"> 96</span>        proj_line = proj_match.group(1)
+<span class="linenos"> 97</span>        content = content.replace(proj_line, "import sphinx_rtd_theme\n" + proj_line)
+<span class="linenos"> 98</span>
+<span class="linenos"> 99</span>    # Step3: Replace everything starting from extensions = [ to EOF
+<span class="linenos">100</span>    ext_pattern = re.compile(r"extensions\s*=\s*\[.*", re.DOTALL | re.MULTILINE)
+<span class="linenos">101</span>    if ext_pattern.search(content):
+<span class="linenos">102</span>        content = ext_pattern.sub(replace_block, content)
+<span class="linenos">103</span>    else:
+<span class="linenos">104</span>        content += "\n\n" + replace_block
+<span class="linenos">105</span>
+<span class="linenos">106</span>    # Backup original conf.py
+<span class="linenos">107</span>    backup_path = conf_file.with_suffix(".bak")
+<span class="linenos">108</span>    conf_file.replace(backup_path)
+<span class="linenos">109</span>    conf_file.write_text(content, encoding="utf-8")
+<span class="linenos">110</span>
+<span class="linenos">111</span>    print(f"[OK] Patch completed.")
+<span class="linenos">112</span>    print(f"Original file backed up to: {backup_path.resolve()}")
+<span class="linenos">113</span>    print(f"Patched file: {conf_file.resolve()}")
+<span class="linenos">114</span>
+<span class="linenos">115</span>
+<span class="linenos">116</span>if __name__ == "__main__":
+<span class="linenos">117</span>    main()
+</pre></div>
+</div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Configure the custom .css file: The step03-deploy_css.py file</p>
+<blockquote>
+<div><div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Listing 1.5 </span><span class="caption-text">contents of the step03-deploy_css.py file</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span>#!/usr/bin/env python3
+<span class="linenos">  2</span>"""
+<span class="linenos">  3</span>Deploy original custom‑theme.css to sphinx static assets folder.
+<span class="linenos">  4</span>All css internal comments translated to English, css rules remain unchanged.
+<span class="linenos">  5</span>Usage: python deploy_css.py &lt;docs_folder_name&gt;
+<span class="linenos">  6</span>Example: python deploy_css.py docs
+<span class="linenos">  7</span>"""
+<span class="linenos">  8</span>import sys
+<span class="linenos">  9</span>from pathlib import Path
+<span class="linenos"> 10</span>
+<span class="linenos"> 11</span>CSS_CONTENT = r"""/*.wy-breadcrumbs&gt;li.wy-breadcrumbs-aside {
+<span class="linenos"> 12</span>    display: none;
+<span class="linenos"> 13</span>}*/
+<span class="linenos"> 14</span>.wy-nav-content {
+<span class="linenos"> 15</span>   max-width: 90%;
+<span class="linenos"> 16</span>   background: #fcfcfc;
+<span class="linenos"> 17</span>}
+<span class="linenos"> 18</span>.wy-nav-content-wrap {
+<span class="linenos"> 19</span>   background: #fcfcfc;
+<span class="linenos"> 20</span>}
+<span class="linenos"> 21</span>.rst-content {
+<span class="linenos"> 22</span>    background-color: transparent;
+<span class="linenos"> 23</span>}
+<span class="linenos"> 24</span>.title-center h1 {
+<span class="linenos"> 25</span>    font-size: 250%;
+<span class="linenos"> 26</span>    margin-top: 0;
+<span class="linenos"> 27</span>    font-weight: 700;
+<span class="linenos"> 28</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 29</span>    text-align: center;
+<span class="linenos"> 30</span>}
+<span class="linenos"> 31</span>p.title-center.h2 {
+<span class="linenos"> 32</span>    font-size: 200%;
+<span class="linenos"> 33</span>    margin-top: 0;
+<span class="linenos"> 34</span>    text-align: center;
+<span class="linenos"> 35</span>    font-weight: 700;
+<span class="linenos"> 36</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 37</span>}
+<span class="linenos"> 38</span>p.title-center.h1 {
+<span class="linenos"> 39</span>    font-size: 250%;
+<span class="linenos"> 40</span>    margin-top: 0;
+<span class="linenos"> 41</span>    font-weight: 700;
+<span class="linenos"> 42</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 43</span>    text-align: center;
+<span class="linenos"> 44</span>}
+<span class="linenos"> 45</span>p.title-center.h6 {
+<span class="linenos"> 46</span>    font-size: 100%;
+<span class="linenos"> 47</span>    margin-top: 0;
+<span class="linenos"> 48</span>    text-align: center;
+<span class="linenos"> 49</span>    font-weight: 700;
+<span class="linenos"> 50</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 51</span>}
+<span class="linenos"> 52</span>p.title-left.h2 {
+<span class="linenos"> 53</span>    font-size: 200%;
+<span class="linenos"> 54</span>    margin-top: 0;
+<span class="linenos"> 55</span>    text-align: left;
+<span class="linenos"> 56</span>    font-weight: 700;
+<span class="linenos"> 57</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 58</span>}
+<span class="linenos"> 59</span>p.title-left.h1 {
+<span class="linenos"> 60</span>    font-size: 250%;
+<span class="linenos"> 61</span>    margin-top: 0;
+<span class="linenos"> 62</span>    font-weight: 700;
+<span class="linenos"> 63</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 64</span>    text-align: left;
+<span class="linenos"> 65</span>}
+<span class="linenos"> 66</span>p.title-left.h3 {
+<span class="linenos"> 67</span>    font-size: 150%;
+<span class="linenos"> 68</span>    margin-top: 0;
+<span class="linenos"> 69</span>    text-align: left;
+<span class="linenos"> 70</span>    font-weight: 700;
+<span class="linenos"> 71</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 72</span>}
+<span class="linenos"> 73</span>p.title-left.h4 {
+<span class="linenos"> 74</span>    font-size: 125%;
+<span class="linenos"> 75</span>    margin-top: 0;
+<span class="linenos"> 76</span>    text-align: left;
+<span class="linenos"> 77</span>    font-weight: 700;
+<span class="linenos"> 78</span>    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+<span class="linenos"> 79</span>}
+<span class="linenos"> 80</span>.rst-content div.code-block-caption {
+<span class="linenos"> 81</span>    text-align: left;
+<span class="linenos"> 82</span>}
+<span class="linenos"> 83</span>img.sd-svg-primary { filter: invert(.5) sepia(0.5) saturate(80) hue-rotate(208deg); }
+<span class="linenos"> 84</span>span.sd-text-decoration-line-underline {
+<span class="linenos"> 85</span>    text-decoration-line: underline;
+<span class="linenos"> 86</span>}
+<span class="linenos"> 87</span>/* Fix line‑wrapping and line‑number alignment for new‑style Sphinx pre element */
+<span class="linenos"> 88</span>.wy-nav-content .rst-content .highlight pre {
+<span class="linenos"> 89</span>    white-space: pre-wrap !important;       /* Force text wrapping */
+<span class="linenos"> 90</span>    word-wrap: break-word !important;
+<span class="linenos"> 91</span>    word-break: break-all;
+<span class="linenos"> 92</span>
+<span class="linenos"> 93</span>    /* Core: reserve fixed left gutter for line numbers (2.5em adjustable) */
+<span class="linenos"> 94</span>    padding-left: 2.5em !important;
+<span class="linenos"> 95</span>    position: relative;
+<span class="linenos"> 96</span>}
+<span class="linenos"> 97</span>/* Reposition line‑numbers so they do not participate in text‑wrap layout */
+<span class="linenos"> 98</span>.wy-nav-content .rst-content .highlight pre span.linenos {
+<span class="linenos"> 99</span>    position: absolute;
+<span class="linenos">100</span>    left: 0;                     /* Lock line‑numbers inside left padding gutter */
+<span class="linenos">101</span>    width: 2em;                  /* Constrain line‑number column width */
+<span class="linenos">102</span>    text-align: right;
+<span class="linenos">103</span>    padding-right: 0.5em;
+<span class="linenos">104</span>    user-select: none;           /* Prevent selecting line‑numbers during copy */
+<span class="linenos">105</span>    display: inline-block;
+<span class="linenos">106</span>}
+<span class="linenos">107</span>/* Force code block text wrapping */
+<span class="linenos">108</span>.wy-nav-content .rst-content .highlight pre {
+<span class="linenos">109</span>white-space: pre-wrap !important;       /* CSS3 */
+<span class="linenos">110</span>white-space: -moz-pre-wrap !important;  /* Firefox */
+<span class="linenos">111</span>white-space: -pre-wrap !important;       /* Opera */
+<span class="linenos">112</span>white-space: -o-pre-wrap !important;     /* Opera */
+<span class="linenos">113</span>word-wrap: break-word !important;        /* IE */
+<span class="linenos">114</span>}
+<span class="linenos">115</span>/* ==========================================================================
+<span class="linenos">116</span>   Sphinx RTD Theme Specific Definition List (&lt;dl&gt;) Spacing Fixes
+<span class="linenos">117</span>   ========================================================================== */
+<span class="linenos">118</span>/* 1. Force the definition block container to collapse vertically */
+<span class="linenos">119</span>.wy-nav-content .rst-content ol dl.simple,
+<span class="linenos">120</span>.wy-nav-content .rst-content dl.simple {
+<span class="linenos">121</span>    margin-top: 0px !important;
+<span class="linenos">122</span>    margin-bottom: 0px !important;
+<span class="linenos">123</span>}
+<span class="linenos">124</span>/* 2. Tighten the space immediately below the "Requirements" header element */
+<span class="linenos">125</span>.wy-nav-content .rst-content dl.simple dt {
+<span class="linenos">126</span>    margin-bottom: 0px !important;
+<span class="linenos">127</span>    display: inline-block; /* Keeps content flow unified */
+<span class="linenos">128</span>}
+<span class="linenos">129</span>/* 3. Pull the sub‑list layout back to the left and eliminate top gaps */
+<span class="linenos">130</span>.wy-nav-content .rst-content dl.simple dd {
+<span class="linenos">131</span>    margin-left: 1.25rem !important; /* Move bullets closer under the term e.g. "Requirements" */
+<span class="linenos">132</span>    margin-top: 2px !important;       /* Tightens the vertical space under header */
+<span class="linenos">133</span>    margin-bottom: 0px !important;
+<span class="linenos">134</span>}
+<span class="linenos">135</span>/* 4. Remove deep padding inside the nested list element block */
+<span class="linenos">136</span>.wy-nav-content .rst-content dl.simple dd ul.simple {
+<span class="linenos">137</span>    margin-top: 0px !important;
+<span class="linenos">138</span>    margin-bottom: 0px !important;
+<span class="linenos">139</span>    padding-left: 0px !important;
+<span class="linenos">140</span>}
+<span class="linenos">141</span>/* 5. Fix internal item paragraph heights inside the list tags */
+<span class="linenos">142</span>.wy-nav-content .rst-content dl.simple dd ul.simple li p,
+<span class="linenos">143</span>.wy-nav-content .rst-content ol li p {
+<span class="linenos">144</span>    margin-top: 0px !important;
+<span class="linenos">145</span>    margin-bottom: 4px !important; /* Standard line gap between bullet text */
+<span class="linenos">146</span>}
+<span class="linenos">147</span>"""
+<span class="linenos">148</span>
+<span class="linenos">149</span>
+<span class="linenos">150</span>def main():
+<span class="linenos">151</span>    # Validate input argument count
+<span class="linenos">152</span>    if len(sys.argv) != 2:
+<span class="linenos">153</span>        print("Usage: python deploy_css.py &lt;docs_folder_name&gt;")
+<span class="linenos">154</span>        print("Example: python deploy_css.py docs")
+<span class="linenos">155</span>        sys.exit(1)
+<span class="linenos">156</span>
+<span class="linenos">157</span>    docs_folder = Path(sys.argv[1])
+<span class="linenos">158</span>    target_css: Path = docs_folder / "source" / "_static" / "css" / "custom-theme.css"
+<span class="linenos">159</span>
+<span class="linenos">160</span>    # Recursively create target directory tree (_static/css)
+<span class="linenos">161</span>    target_css.parent.mkdir(parents=True, exist_ok=True)
+<span class="linenos">162</span>
+<span class="linenos">163</span>    # Backup existing css file before overwriting
+<span class="linenos">164</span>    if target_css.exists():
+<span class="linenos">165</span>        backup = target_css.with_suffix(".bak")
+<span class="linenos">166</span>        target_css.replace(backup)
+<span class="linenos">167</span>        print(f"[INFO] Existing css backed up to {backup.resolve()}")
+<span class="linenos">168</span>
+<span class="linenos">169</span>    # Write css content with utf‑8 encoding
+<span class="linenos">170</span>    target_css.write_text(CSS_CONTENT, encoding="utf-8")
+<span class="linenos">171</span>    print(f"[OK] custom‑theme.css deployed -&gt; {target_css.resolve()}")
+<span class="linenos">172</span>
+<span class="linenos">173</span>
+<span class="linenos">174</span>if __name__ == "__main__":
+<span class="linenos">175</span>    main()
+</pre></div>
+</div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</section>
+<section id="document-structures">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink"><span class="section-number">1.3. </span>Document Structures</a><a class="headerlink" href="#document-structures" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">###########</span></code> with overline, for parts</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">***********</span></code> with overline, for chapters</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">===========</span></code> for sections</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-----------</span></code> for subsections</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">^^^^^^^^^^^</span></code> for subsubsections</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;</span></code> for paragraphs</p></li>
+</ol>
+</section>
+<section id="build-command">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink"><span class="section-number">1.4. </span>Build Command</a><a class="headerlink" href="#build-command" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Activate .venv</span>
+<span class="linenos"> 2</span>.venv<span class="se">\S</span>cripts<span class="se">\a</span>ctivate
+<span class="linenos"> 3</span><span class="c1"># navigate to docs folder</span>
+<span class="linenos"> 4</span><span class="nb">cd</span><span class="w"> </span>docs
+<span class="linenos"> 5</span><span class="c1"># clean</span>
+<span class="linenos"> 6</span>make<span class="w"> </span>clean
+<span class="linenos"> 7</span><span class="c1"># build html</span>
+<span class="linenos"> 8</span>make<span class="w"> </span>html
+<span class="linenos"> 9</span><span class="c1"># clean and build</span>
+<span class="linenos">10</span>make<span class="w"> </span>clean<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>html
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Tutorial Sphinx Doc documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, David G..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

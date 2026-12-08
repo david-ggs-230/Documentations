@@ -1,0 +1,298 @@
+/* styles.css */
+.toctree-wrapper ul li.toctree-l1 {
+    list-style: none !important; /* Remove bullet points */
+    padding-left: 0 !important; /* Fix indentation */
+    margin-left: 0 !important; /* Fix indentation */
+}
+
+/* styles.css */
+.toctree-wrapper ol li.toctree-l1 {
+    list-style: none !important; /* Remove bullet points */
+    padding-left: 0 !important; /* Fix indentation */
+    margin-left: 0 !important; /* Fix indentation */
+}
+
+/* first level padding-left */
+.toctree-wrapper > ul {
+    padding-left: 1rem !important; /* Fix indentation */
+}
+
+/* first level padding-left */
+.toctree-wrapper > ol {
+    padding-left: 1rem !important; /* Fix indentation */
+}
+
+/*  second level padding-left */
+section > ul.simple, section > ol.simple {
+    padding-left: 2rem !important; /* Fix indentation */
+    page-break-before:avoid;
+    break-before: avoid;
+}
+
+ul figure .my-break-inside {
+    border: 0 !important; /* Fix indentation */
+    margin: 0 !important;
+    padding-left: 1rem !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    page-break-before:avoid;
+    break-before: avoid;
+    break-inside:auto;
+}
+
+/*  second level padding-left 
+section > ol.simple {
+    padding-left: 2rem !important;// Fix indentation 
+}*/
+
+/*  blockquote border */
+section >  blockquote {
+    border: 0 !important; /* Fix indentation */
+    margin: 0 !important;
+    padding-left: 1rem !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    page-break-before:avoid;
+    break-before: avoid;
+}
+
+/*  admonition note */
+section div.admonition.note {
+    margin: 0.5rem !important;
+    page-break-before:avoid;
+    break-before: avoid !important;
+}
+
+/*  blockquote border */
+section >  blockquote div.code-block-caption {
+    margin: 0.5rem !important;
+    page-break-before:avoid;
+    break-before: avoid;
+}
+/*  blockquote border */
+section >  blockquote div pre, section >  blockquote div div.code-block-caption {
+ margin: 0.5rem !important;
+ break-before: avoid;
+ page-break-before:avoid;
+ break-inside:auto;
+}
+
+pre {
+ /*padding:30px;*/
+ box-sizing:border-box;
+ -moz-box-sizing:border-box;
+ webkit-box-sizing:border-box;
+ display:block; 
+ white-space: pre-wrap;  
+ white-space: -moz-pre-wrap; 
+ white-space: -pre-wrap; 
+ white-space: -o-pre-wrap; 
+ /*word-wrap: break-word;*/
+ word-break: break-all;
+ width:100%;
+ /*overflow-x:auto;*/
+ page-break-before:avoid;
+ page-break-after: auto;
+ page-break-inside:auto;
+ break-before: avoid;
+ break-inside:auto;
+}
+/*  blockquote border */
+section >  blockquote ol, section >  blockquote ul {
+    border: 0 !important; /* Fix indentation */
+    margin: 0rem !important;
+}
+/*  blockquote border */
+section >  blockquote ol li p, section >  blockquote ul li p {
+    border: 0 !important; /* Fix indentation */
+    margin: 0rem !important;
+}
+
+/*
+.document .documentwrapper .body section > section > h1 > span.section-number, .document .documentwrapper .body section > section > h2 > span.section-number, .document .documentwrapper .body section > section > h3 > span.section-number, .document .documentwrapper .body section > section > h4 > span.section-number, .document .documentwrapper .body section > section > h5 > span.section-number, .document .documentwrapper .body section > section > h6 > span.section-number {
+    display: none;
+    visibility: hidden;
+}
+*/
+
+.my-custom-indent-2 {
+    margin-left: 1rem !important; /* Fix indentation */
+}
+.my-custom-indent-4 {
+    margin-left: 2rem !important; /* Fix indentation */
+}
+.my-custom-indent-6 {
+    margin-left: 3rem !important; /* Fix indentation */
+}
+.my-custom-indent-8 {
+    margin-left: 4rem !important; /* Fix indentation */
+}
+.my-custom-indent-10 {
+    margin-left: 5rem !important; /* Fix indentation */
+}
+.my-custom-indent-12 {
+    margin-left: 6rem !important; /* Fix indentation */
+}
+
+/* TOC Title margin-bottom */
+#contents > h1 {
+    margin-bottom: 1rem !important; /* Fix indentation */
+}
+
+/* TOC Title margin-bottom */
+.contents-h1-mb-1 {
+    margin-bottom: 1rem !important; /* Fix indentation */
+}
+
+.console-block-bg-black-fg-white div.highlight pre {
+  background: black;
+  color: white;
+  border: 0 !important; /* Fix indentation */
+  margin: 0rem !important;
+  padding-left: 0rem !important;
+  padding-right: 1rem !important;
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+
+.no-display-container-class{
+  display: none !important;
+}
+
+/*.list-container {
+  max-width: 600px;
+  width: max-content;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+*/
+
+.list-container {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+
+.list-container h2, .list-container .list-item-content h3{
+  text-align: center;
+}
+ol {
+  padding-left: 0;
+  counter-reset: list-counter;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.list-item div button {
+  border-radius: 8px;
+  border: 1px solid rgb(90, 95, 82);
+}
+.list-item-number {
+  font-weight: bold;
+  margin-right: 10px;
+  counter-increment: list-counter;
+}
+
+.list-item-number::before {
+  content: counter(list-counter) ". ";
+}
+
+.list-item-content {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: #f9f9f9;
+  flex-grow: 1;
+}
+
+.list-item-content h3 {
+  margin: 0;
+  font-size: 1em;
+}
+
+.list-item-content p {
+  margin: 5px 0;
+  font-size: 0.9em;
+}
+
+.list-item-content div button {
+  padding: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.my-box-border-1 {
+  padding: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border: 1px solid rgb(128, 128, 128);
+  border-radius: 8px;
+  margin-top: 5px;
+}
+.text-color-blue {
+  color: #0011ff;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.fg-red {
+  color: #ff0000;
+}
+
+.fg-blue {
+  color: #0011ff;
+}
+
+
+.fg-black {
+  color: black;
+}
+
+.bg-red {
+  background-color: #ff0000;
+}
+
+.bg-blue {
+  background-color: #0011ff;
+}
+
+.bg-grey {
+  background-color: rgb(128, 128, 128);
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.same-width-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.same-width-div {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.error-text{
+  color: #ff0000;
+}

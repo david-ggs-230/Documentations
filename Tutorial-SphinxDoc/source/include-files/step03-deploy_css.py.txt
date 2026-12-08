@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""
+Deploy original custom‑theme.css to sphinx static assets folder.
+All css internal comments translated to English, css rules remain unchanged.
+Usage: python deploy_css.py <docs_folder_name>
+Example: python deploy_css.py docs
+"""
+import sys
+from pathlib import Path
+
+CSS_CONTENT = r"""/*.wy-breadcrumbs>li.wy-breadcrumbs-aside {
+    display: none;
+}*/
+.wy-nav-content {
+   max-width: 90%;
+   background: #fcfcfc;
+}
+.wy-nav-content-wrap {
+   background: #fcfcfc;
+}
+.rst-content {
+    background-color: transparent;
+}
+.title-center h1 {
+    font-size: 250%;
+    margin-top: 0;
+    font-weight: 700;
+    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+    text-align: center;
+}
+p.title-center.h2 {
+    font-size: 200%;
+    margin-top: 0;
+    text-align: center;
+    font-weight: 700;
+    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+}
+p.title-center.h1 {
+    font-size: 250%;
+    margin-top: 0;
+    font-weight: 700;
+    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+    text-align: center;
+}
+p.title-center.h6 {
+    font-size: 100%;
+    margin-top: 0;
+    text-align: center;
+    font-weight: 700;
+    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+}
+p.title-left.h2 {
+    font-size: 200%;
+    margin-top: 0;
+    text-align: left;
+    font-weight: 700;
+    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+}
+p.title-left.h1 {
+    font-size: 250%;
+    margin-top: 0;
+    font-weight: 700;
+    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+    text-align: left;
+}
+p.title-left.h3 {
+    font-size: 150%;
+    margin-top: 0;
+    text-align: left;
+    font-weight: 700;
+    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+}
+p.title-left.h4 {
+    font-size: 125%;
+    margin-top: 0;
+    text-align: left;
+    font-weight: 700;
+    font-family: Roboto Slab,ff-tisa-web-pro,Georgia,Arial,sans-serif;
+}
+.rst-content div.code-block-caption {
+    text-align: left;
+}
+img.sd-svg-primary { filter: invert(.5) sepia(0.5) saturate(80) hue-rotate(208deg); }
+span.sd-text-decoration-line-underline {
+    text-decoration-line: underline;
+}
+/* Fix line‑wrapping and line‑number alignment for new‑style Sphinx pre element */
+.wy-nav-content .rst-content .highlight pre {
+    white-space: pre-wrap !important;       /* Force text wrapping */
+    word-wrap: break-word !important;
+    word-break: break-all;
+
+    /* Core: reserve fixed left gutter for line numbers (2.5em adjustable) */
+    padding-left: 2.5em !important;
+    position: relative;
+}
+/* Reposition line‑numbers so they do not participate in text‑wrap layout */
+.wy-nav-content .rst-content .highlight pre span.linenos {
+    position: absolute;
+    left: 0;                     /* Lock line‑numbers inside left padding gutter */
+    width: 2em;                  /* Constrain line‑number column width */
+    text-align: right;
+    padding-right: 0.5em;
+    user-select: none;           /* Prevent selecting line‑numbers during copy */
+    display: inline-block;
+}
+/* Force code block text wrapping */
+.wy-nav-content .rst-content .highlight pre {
+white-space: pre-wrap !important;       /* CSS3 */
+white-space: -moz-pre-wrap !important;  /* Firefox */
+white-space: -pre-wrap !important;       /* Opera */
+white-space: -o-pre-wrap !important;     /* Opera */
+word-wrap: break-word !important;        /* IE */
+}
+/* ==========================================================================
+   Sphinx RTD Theme Specific Definition List (<dl>) Spacing Fixes
+   ========================================================================== */
+/* 1. Force the definition block container to collapse vertically */
+.wy-nav-content .rst-content ol dl.simple,
+.wy-nav-content .rst-content dl.simple {
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+}
+/* 2. Tighten the space immediately below the "Requirements" header element */
+.wy-nav-content .rst-content dl.simple dt {
+    margin-bottom: 0px !important;
+    display: inline-block; /* Keeps content flow unified */
+}
+/* 3. Pull the sub‑list layout back to the left and eliminate top gaps */
+.wy-nav-content .rst-content dl.simple dd {
+    margin-left: 1.25rem !important; /* Move bullets closer under the term e.g. "Requirements" */
+    margin-top: 2px !important;       /* Tightens the vertical space under header */
+    margin-bottom: 0px !important;
+}
+/* 4. Remove deep padding inside the nested list element block */
+.wy-nav-content .rst-content dl.simple dd ul.simple {
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+    padding-left: 0px !important;
+}
+/* 5. Fix internal item paragraph heights inside the list tags */
+.wy-nav-content .rst-content dl.simple dd ul.simple li p,
+.wy-nav-content .rst-content ol li p {
+    margin-top: 0px !important;
+    margin-bottom: 4px !important; /* Standard line gap between bullet text */
+}
+"""
+
+
+def main():
+    # Validate input argument count
+    if len(sys.argv) != 2:
+        print("Usage: python deploy_css.py <docs_folder_name>")
+        print("Example: python deploy_css.py docs")
+        sys.exit(1)
+
+    docs_folder = Path(sys.argv[1])
+    target_css: Path = docs_folder / "source" / "_static" / "css" / "custom-theme.css"
+
+    # Recursively create target directory tree (_static/css)
+    target_css.parent.mkdir(parents=True, exist_ok=True)
+
+    # Backup existing css file before overwriting
+    if target_css.exists():
+        backup = target_css.with_suffix(".bak")
+        target_css.replace(backup)
+        print(f"[INFO] Existing css backed up to {backup.resolve()}")
+
+    # Write css content with utf‑8 encoding
+    target_css.write_text(CSS_CONTENT, encoding="utf-8")
+    print(f"[OK] custom‑theme.css deployed -> {target_css.resolve()}")
+
+
+if __name__ == "__main__":
+    main()

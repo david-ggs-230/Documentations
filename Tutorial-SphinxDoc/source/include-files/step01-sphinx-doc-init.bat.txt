@@ -1,0 +1,84 @@
+@echo off
+chcp 65001 >nul
+setlocal enabledelayedexpansion
+
+:: ===================== Parameter Check =====================
+if "%~4"=="" (
+    echo Usage: %~nx0 ^<docs-folder^> ^<project-name^> ^<author-name^> ^<version^>
+    echo Example:
+    echo    %~nx0 docs "SimpleELN" "Your Name" "0.1.0"
+    pause
+    exit /b 1
+)
+
+set "DOCS_FOLDER=%~1"
+set "PROJECT_NAME=%~2"
+set "AUTHOR_NAME=%~3"
+set "VERSION=%~4"
+
+echo ==============================================
+echo Docs Folder:     %DOCS_FOLDER%
+echo Project:         %PROJECT_NAME%
+echo Author:          %AUTHOR_NAME%
+echo Version:         %VERSION%
+echo ==============================================
+
+:: Create python virtual environment .venv if missing
+if not exist ".venv" (
+    python -m venv .venv
+    echo [OK] Created .venv
+) else (
+    echo [INFO] .venv already exists, skip venv creation
+)
+
+echo [INFO] Install packages from Tsinghua PyPI mirror ...
+call .venv\Scripts\activate.bat
+pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -U sphinx sphinx_rtd_theme myst-parser sphinx-autobuild sphinx-design
+
+:: Run non-interactive sphinx quickstart, skip if conf.py already exists
+if not exist "%DOCS_FOLDER%\conf.py" (
+    sphinx-quickstart --sep --project="%PROJECT_NAME%" --author="%AUTHOR_NAME%" -v "%VERSION%" --quiet "%DOCS_FOLDER%"
+    echo [OK] sphinx-quickstart completed
+) else (
+    echo [INFO] %DOCS_FOLDER%\conf.py exists, skip quickstart
+)
+
+:: Deploy custom‑theme.css BEFORE patching conf.py (conf references this css)
+echo [INFO] Deploy custom‑theme.css assets ...
+python step03-deploy_css.py %DOCS_FOLDER%
+
+echo [INFO] Patching source/conf.py ...
+python step02-patch-config.py %DOCS_FOLDER%
+
+:: --------------------------
+:: Generate helper start_env.bat: activate venv and enter DOCS_FOLDER
+:: --------------------------
+echo [INFO] Generating helper script start_env.bat
+(
+@echo off
+echo chcp 65001 ^>nul
+echo call .venv\Scripts\activate.bat
+echo cd /d "%%~dp0%DOCS_FOLDER%"
+echo echo [OK] venv activated, working dir: %%cd%%
+echo cmd /k
+) > start_env.bat
+
+:: Switch to docs folder and build html
+cd /d "%DOCS_FOLDER%" || (
+    echo [ERROR] Cannot enter %DOCS_FOLDER%
+    pause
+    exit /b 1
+)
+
+echo [INFO] Clean old artifacts and build html docs
+make clean
+make html
+
+echo.
+echo ==============================================
+echo Build finished!
+echo Output: %CD%\_build\html\index.html
+echo ==============================================
+call deactivate
+endlocal
+pause

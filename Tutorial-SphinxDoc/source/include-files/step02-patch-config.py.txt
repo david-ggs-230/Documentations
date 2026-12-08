@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""
+Patch sphinx conf.py located at <docs_folder>/source/conf.py
+Usage: python patch_conf.py <docs_folder_name>
+Example: python patch_conf.py docs
+"""
+import sys
+import re
+from pathlib import Path
+
+
+def main():
+    if len(sys.argv) != 2:
+        print("Usage: python patch_conf.py <docs_folder_name>")
+        print("Example: python patch_conf.py docs")
+        sys.exit(1)
+
+    docs_folder_arg = sys.argv[1]
+    conf_file: Path = Path(docs_folder_arg) / "source" / "conf.py"
+
+    if not conf_file.exists():
+        print(f"ERROR: Target conf.py not found -> {conf_file.resolve()}")
+        sys.exit(1)
+
+    replace_block = r"""extensions = [
+        'myst_parser',
+        'sphinx_rtd_theme',
+        "sphinx_design"
+    ]
+
+templates_path = ['_templates']
+exclude_patterns = []
+
+myst_enable_extensions = ["colon_fence"]
+numfig = True
+
+# -- Options for HTML output -------------------------------------------------
+# https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
+
+#html_theme = 'alabaster'
+#html_static_path = ['_static']
+
+
+html_theme = "sphinx_rtd_theme"
+# This makes Sphinx render line numbers as separate table gutter (old style)
+html_codeblock_linenos_style = "inline"
+#html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
+#html_theme_path = ["."]
+html_static_path = ['_static']
+html_show_sourcelink = False
+html_css_files = [
+    'css/custom-theme.css'
+    # 'css/bootstrap.min.css'
+]
+html_js_files = [
+    # 'css/bootstrap.min.js'
+]
+html_theme_options = {
+    # 'analytics_id': 'G-XXXXXXXXXX',  #  Provided by Google in your dashboard
+    # 'analytics_anonymize_ip': False,
+
+
+    'logo_only': False,
+    #'display_version': True,
+    'prev_next_buttons_location': 'bottom',
+    'style_external_links': True,
+    'vcs_pageview_mode': '',
+    #'style_nav_header_background': 'white',
+    # Toc options
+    'collapse_navigation': True,
+    'sticky_navigation': True,
+    'navigation_depth': 6,
+    'includehidden': True,
+    'titles_only': False
+}
+
+html_context = {
+    'display_github': False
+}"""
+
+    content = conf_file.read_text(encoding="utf-8")
+
+    # Step1: Ensure first line is coding declaration
+    lines = content.splitlines()
+    if not lines:
+        lines = []
+    else:
+        if lines[0].strip() != "# -*- coding: utf-8 -*-":
+            lines.insert(0, "# -*- coding: utf-8 -*-")
+    content = "\n".join(lines)
+
+    # Step2: Insert import sphinx_rtd_theme before project = "..."
+    project_pattern = re.compile(r"(^.*project\s*=\s*[\"'].*[\"'])", re.MULTILINE)
+    proj_match = project_pattern.search(content)
+    if proj_match and "import sphinx_rtd_theme" not in content:
+        proj_line = proj_match.group(1)
+        content = content.replace(proj_line, "import sphinx_rtd_theme\n" + proj_line)
+
+    # Step3: Replace everything starting from extensions = [ to EOF
+    ext_pattern = re.compile(r"extensions\s*=\s*\[.*", re.DOTALL | re.MULTILINE)
+    if ext_pattern.search(content):
+        content = ext_pattern.sub(replace_block, content)
+    else:
+        content += "\n\n" + replace_block
+
+    # Backup original conf.py
+    backup_path = conf_file.with_suffix(".bak")
+    conf_file.replace(backup_path)
+    conf_file.write_text(content, encoding="utf-8")
+
+    print(f"[OK] Patch completed.")
+    print(f"Original file backed up to: {backup_path.resolve()}")
+    print(f"Patched file: {conf_file.resolve()}")
+
+
+if __name__ == "__main__":
+    main()

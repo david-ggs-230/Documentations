@@ -1,0 +1,47 @@
+{% extends "sphinxlatex.latex.tex" %}
+
+{% block document %}
+\begin{document}
+
+% ========== TITLE PAGE ==========
+\thispagestyle{empty}
+\begin{center}
+\vspace*{2.0in}
+\Huge\bfseries {{ project }}
+
+\vspace{0.8in}
+\Large {{ author }}
+
+\vspace*{2.2in}
+\small
+\textit{Published by {{ author }}}
+\end{center}
+\newpage
+
+% ========== COPYRIGHT PAGE ==========
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent
+Copyright © {{ copyright }}. All rights reserved.
+
+\bigskip
+No part of this publication may be reproduced, distributed, or transmitted in any form or by any means without the prior written permission of the publisher, except brief quotations used in reviews.
+
+\bigskip
+ISBN-13: 978-XXXX-XXXX-X
+
+\bigskip
+Printed in the United States of America.
+
+\bigskip
+First edition, 2026.
+
+\vspace*{\fill}
+\newpage
+
+% ========== Original Sphinx content: toc, preface, chapters ==========
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+{% endblock %}
